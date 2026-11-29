@@ -14,8 +14,8 @@ Item {
 
     property bool focusingThisMonitor: HyprlandData.activeWorkspace?.monitor == monitor?.name
     property var hyprlandDataMonitor: HyprlandData.monitors.find(m => m.id === root.monitor?.id)
-    property bool activeIsSpecialWorkspace: Boolean(hyprlandDataMonitor?.specialWorkspace.id)
-    property var currentWorkspaceID: activeIsSpecialWorkspace? hyprlandDataMonitor?.specialWorkspace.id : hyprlandDataMonitor?.activeWorkspace.id
+    property bool activeIsSpecialWorkspace: Boolean(hyprlandDataMonitor?.specialWorkspace.name)
+    property var currentWorkspaceID: activeIsSpecialWorkspace? hyprlandDataMonitor?.specialWorkspace.name : hyprlandDataMonitor?.activeWorkspace.id
     property var currentWorkspaceName: activeIsSpecialWorkspace? 
         capitalize(hyprlandDataMonitor?.specialWorkspace.name.replace("special:", "")) :
         hyprlandDataMonitor?.activeWorkspace.name
@@ -40,7 +40,7 @@ Item {
             font.pixelSize: Appearance.font.pixelSize.smaller
             color: Appearance.colors.colSubtext
             elide: Text.ElideRight
-            text: root.focusingThisMonitor && root.activeWindow?.activated && HyprlandData.activeWindow?.workspace?.id === root.currentWorkspaceID ? 
+            text: root.focusingThisMonitor && root.activeWindow?.activated && HyprlandData.workspaceKey(HyprlandData.activeWindow?.workspace) === root.currentWorkspaceID ? 
                 HyprlandData.activeWindow.class :
                 root.biggestWindow?.class ??
                 (activeIsSpecialWorkspace ? 
@@ -53,7 +53,7 @@ Item {
             font.pixelSize: Appearance.font.pixelSize.small
             color: Appearance.colors.colOnLayer0
             elide: Text.ElideRight
-            text: root.focusingThisMonitor && root.activeWindow?.activated && HyprlandData.activeWindow?.workspace?.id === root.currentWorkspaceID
+            text: root.focusingThisMonitor && root.activeWindow?.activated && HyprlandData.workspaceKey(HyprlandData.activeWindow?.workspace) === root.currentWorkspaceID
                 ? HyprlandData.activeWindow.title
                 : root.biggestWindow?.title ??
                     (activeIsSpecialWorkspace
