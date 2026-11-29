@@ -33,9 +33,9 @@ Scope {
                 screen: barLoader.modelData
 
                 property var hyprlandDataMonitor: HyprlandData.monitors.find(m => m.name === screen.name)
-                property var currentWorkspaceID: hyprlandDataMonitor?.specialWorkspace.id || hyprlandDataMonitor?.activeWorkspace.id
+                property var currentWorkspaceID: hyprlandDataMonitor?.specialWorkspace.name || hyprlandDataMonitor?.activeWorkspace.id
                 property var biggestWindow: HyprlandData.biggestWindowForWorkspace(currentWorkspaceID)
-                property var window: HyprlandData.activeWindow?.workspace?.id === currentWorkspaceID ? HyprlandData.activeWindow : biggestWindow
+                property var window: HyprlandData.workspaceKey(HyprlandData.activeWindow?.workspace) === currentWorkspaceID ? HyprlandData.activeWindow : biggestWindow
 
                 property bool autoHideEnable: window?.fullscreen === 2 || Config?.options.bar.autoHide.enable
 
