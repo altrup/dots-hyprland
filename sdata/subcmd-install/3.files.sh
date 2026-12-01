@@ -46,7 +46,7 @@ function gen_firstrun(){
 cp_file(){
   # NOTE: This function is only for using in other functions
   x mkdir -p "$(dirname $2)"
-  x cp -f "$1" "$2"
+  x cp --remove-destination "$1" "$2"
   x mkdir -p "$(dirname ${INSTALLED_LISTFILE})"
   realpath -se "$2" >> "${INSTALLED_LISTFILE}"
 }
