@@ -10,9 +10,24 @@ local qsIpcCall = "qs -c $qsConfig ipc call"
 local qsIsAlive = qsIpcCall .. " TEST_ALIVE"
 
 local searchToggle = hl.dsp.exec_cmd(qsIpcCall .. " search toggle || pkill fuzzel || fuzzel")
-hl.bind("SUPER + SUPER_L", searchToggle,
-    { release = true, description = "Shell: Toggle search" })
-hl.bind("SUPER + SUPER_R", searchToggle, { release = true })
+-- Not a SUPER_L release bind: it consumes the Super key, so apps like Blender lose track of Super.
+local SUPER_KEYCODES = { [133] = true, [134] = true }
+local OTHER_MOD_KEYCODES = { 37, 105, 50, 62, 64, 108 } -- Ctrl, Shift, Alt (left/right)
+local superTap = false
+hl.on("input.keyboard.key", function(keycode, _, state)
+    if state == 1 then
+        superTap = SUPER_KEYCODES[keycode] ~= nil
+        for _, mod in ipairs(OTHER_MOD_KEYCODES) do
+            if hl.is_key_down(mod) then superTap = false end
+        end
+    elseif state == 0 and SUPER_KEYCODES[keycode] and superTap then
+        superTap = false
+        hl.dispatch(searchToggle)
+    end
+end)
+for _, button in ipairs({ "mouse:272", "mouse:273", "mouse:274", "mouse:275", "mouse:276", "mouse:277", "mouse_up", "mouse_down" }) do
+    hl.bind("SUPER + " .. button, function() superTap = false end, { non_consuming = true })
+end
 
 hl.bind("SUPER_L", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true, non_consuming = true })
 hl.bind("SUPER_R", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true, non_consuming = true })
