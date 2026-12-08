@@ -26,23 +26,20 @@ hl.gesture({ fingers = 3, direction = "swipe", action = "unset" })
 -- Finger-following swipes: horizontal drags the sidebars along
 -- [right sidebar] <- none -> [left sidebar], vertical toggles the overview.
 -- The shell's SwipeGesture service reads these events and moves the panels.
-local function shell_swipe(direction, axis, key)
+-- scale converts the gesture's delta to touchpad units, where 300 is a full open or close.
+local function swipe_action(axis, key, scale)
     local function emit(phase, e, delta)
         hl.dispatch(hl.dsp.event(string.format("shellswipe %s %s %d %d", axis, phase, e.time_ms or 0, delta or 0)))
     end
-    hl.gesture({
-        fingers = 3,
-        direction = direction,
-        action = {
-            start = function(e) emit("start", e) end,
-            -- Hundredths of a px as an integer: no decimal separator to depend on the locale
-            update = function(e) emit("update", e, math.floor(e.delta[key] * 100 + 0.5)) end,
-            finish = function(e) emit("end", e) end,
-        },
-    })
+    return {
+        start = function(e) emit("start", e) end,
+        -- Hundredths of a unit as an integer: no decimal separator to depend on the locale
+        update = function(e) emit("update", e, math.floor(e.delta[key] * scale * 100 + 0.5)) end,
+        finish = function(e) emit("end", e) end,
+    }
 end
-shell_swipe("horizontal", "h", "x")
-shell_swipe("vertical", "v", "y")
+hl.gesture({ fingers = 3, direction = "horizontal", action = swipe_action("h", "x", 1) })
+hl.gesture({ fingers = 3, direction = "vertical", action = swipe_action("v", "y", 1) })
 
 -- Mouse senses
 for i = 1, 2 do
@@ -196,10 +193,12 @@ hl.plugin.hyprgrass.gesture {
 --     action = hl.dsp.focus({ workspace = "r+1" }),
 -- }
 
--- swipe down from top edge: toggle search
-hl.plugin.hyprgrass.bind {
+-- swipe down from top edge: drag the overview open
+-- Touch deltas are screen px: at 0.75, a finger travel of 400 px is a full open.
+local TOUCH_SWIPE_SCALE = 0.75
+hl.plugin.hyprgrass.gesture {
     pattern = {kind = "edge", origin = "up", direction = "down"},
-    action = hl.dsp.exec_cmd("qs -c $qsConfig ipc call search toggle"),
+    action = swipe_action("v", "y", TOUCH_SWIPE_SCALE),
 }
 
 -- swipe from top edge horizontally: switch workspace
