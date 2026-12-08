@@ -208,9 +208,10 @@ hl.plugin.hyprgrass.gesture {
 }
 
 -- swipe up from bottom edge: toggle scratchpad
-hl.plugin.hyprgrass.bind {
-    pattern = {kind = "edge", origin = "down", direction = "up"},
-    action = hl.dsp.workspace.toggle_special("special"),
+hl.plugin.hyprgrass.gesture {
+    pattern = {kind = "edge", origin = "down", direction = "vertical"},
+    action = "special",
+    workspace_name = "special",
 }
 
 -- swipe horizontally along bottom edge: switch workspace
