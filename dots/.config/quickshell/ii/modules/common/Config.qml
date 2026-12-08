@@ -254,7 +254,7 @@ Singleton {
                     property bool pushWindows: false
                     property JsonObject showWhenPressingSuper: JsonObject {
                         property bool enable: true
-                        property int delay: 140
+                        property int delay: 300
                     }
                 }
                 property bool bottom: false // Instead of top
