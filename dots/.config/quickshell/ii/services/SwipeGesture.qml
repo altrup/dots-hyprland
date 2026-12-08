@@ -17,6 +17,9 @@ Singleton {
     readonly property real swipeDistance: 300
     // Release speed (px/s) above which the flick direction decides, whatever the position
     readonly property real flickSpeed: 400
+    // Time (ms) before the release over which the release speed is measured. A finger slows
+    // down as it lifts off a touchscreen, so the last few updates alone read as a stop.
+    readonly property int velocityWindow: 100
     // Settle times (ms), for swipe release and keybind
     readonly property int openDuration: 270
     readonly property int closeDuration: 240
@@ -47,8 +50,9 @@ Singleton {
     // A vertical swipe toggles the overview, whichever way the fingers go
     property bool overviewOpening: true
     property real travel: 0
-    property real velocity: 0
-    property real lastTime: 0
+    property real startTime: 0
+    // { t, delta } of each update of the swipe in progress
+    property var samples: []
     // { ms, y1 } of a settle that continues at the release speed, set only while end() starts
     // the settle. null: standard settle.
     property var releaseLeft: null
@@ -95,8 +99,8 @@ Singleton {
         startOverview = dragOverview = overviewShown;
         overviewOpening = !GlobalStates.overviewOpen;
         travel = 0;
-        velocity = 0;
-        lastTime = timeMs;
+        startTime = timeMs;
+        samples = [];
         animate = false;
         axis = newAxis;
     }
@@ -104,9 +108,8 @@ Singleton {
     // delta is positive to the right ("h") or down ("v")
     function update(timeMs, delta) {
         if (axis === "") return;
-        const dt = timeMs - lastTime;
-        if (dt > 0) velocity = 0.6 * (1000 * delta / dt) + 0.4 * velocity;
-        lastTime = timeMs;
+        // The first update comes with the start and holds travel from before it
+        if (timeMs > startTime) samples.push({ t: timeMs, delta });
         travel = Math.max(-swipeDistance, Math.min(swipeDistance, travel + delta));
         const d = travel / swipeDistance;
         const clamp = v => Math.max(0, Math.min(1, v));
@@ -120,8 +123,10 @@ Singleton {
 
     function end(timeMs) {
         if (axis === "") return;
-        // Fingers that rest before they lift are not a flick
-        const v = timeMs - lastTime > 100 ? 0 : velocity;
+        // Fingers that rest before they lift leave the window empty: not a flick
+        const elapsed = Math.min(velocityWindow, timeMs - startTime);
+        const moved = samples.reduce((sum, s) => s.t > timeMs - velocityWindow ? sum + s.delta : sum, 0);
+        const v = elapsed > 0 ? 1000 * moved / elapsed : 0;
         // direction: sign of finger movement that opens the panel
         const settle = (shown, direction) => {
             const speed = v * direction / swipeDistance; // shown fraction per second
