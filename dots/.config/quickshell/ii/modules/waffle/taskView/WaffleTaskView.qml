@@ -82,6 +82,9 @@ Scope {
         function toggle() {
             GlobalStates.overviewOpen = !GlobalStates.overviewOpen;
         }
+        function toggleIfTap() {
+            if (GlobalStates.superWasTapped()) toggle();
+        }
         function workspacesToggle() {
             GlobalStates.overviewOpen = !GlobalStates.overviewOpen;
         }

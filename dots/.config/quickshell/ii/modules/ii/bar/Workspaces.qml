@@ -322,7 +322,7 @@ ButtonMouseArea {
     /////////////////// Super key press handling ///////////////////
     Timer {
         id: superPressAndHeldTimer
-        interval: (Config?.options.bar.autoHide.showWhenPressingSuper.delay ?? 100)
+        interval: Config.options.bar.workspaces.showNumberDelay
         repeat: false
         onTriggered: {
             root.superPressAndHeld = true;

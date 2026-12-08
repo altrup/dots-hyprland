@@ -89,6 +89,9 @@ Scope {
         function toggle() {
             GlobalStates.searchOpen = !GlobalStates.searchOpen;
         }
+        function toggleIfTap() {
+            if (GlobalStates.superWasTapped()) toggle();
+        }
         function close() {
             GlobalStates.searchOpen = false;
         }

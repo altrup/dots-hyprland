@@ -10,6 +10,8 @@ local qsIpcCall = "qs -c $qsConfig ipc call"
 local qsIsAlive = qsIpcCall .. " TEST_ALIVE"
 
 local searchToggle = hl.dsp.exec_cmd(qsIpcCall .. " search toggle || pkill fuzzel || fuzzel")
+-- Quickshell skips the toggle when Super was held past bar.workspaces.showNumberDelay.
+local searchToggleIfTap = hl.dsp.exec_cmd(qsIpcCall .. " search toggleIfTap || pkill fuzzel || fuzzel")
 -- Not a SUPER_L release bind: it consumes the Super key, so apps like Blender lose track of Super.
 local SUPER_KEYCODES = { [133] = true, [134] = true }
 local OTHER_MOD_KEYCODES = { 37, 105, 50, 62, 64, 108 } -- Ctrl, Shift, Alt (left/right)
@@ -22,7 +24,7 @@ hl.on("input.keyboard.key", function(keycode, _, state)
         end
     elseif state == 0 and SUPER_KEYCODES[keycode] and superTap then
         superTap = false
-        hl.dispatch(searchToggle)
+        hl.dispatch(searchToggleIfTap)
     end
 end)
 for _, button in ipairs({ "mouse:272", "mouse:273", "mouse:274", "mouse:275", "mouse:276", "mouse:277", "mouse_up", "mouse_down" }) do

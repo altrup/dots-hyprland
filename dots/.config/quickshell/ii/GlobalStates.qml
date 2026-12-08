@@ -32,6 +32,7 @@ Singleton {
     property bool screenTranslatorOpen: false
     property bool sessionOpen: false
     property bool superDown: false
+    property real superPressTime: 0
     property bool superReleaseMightTrigger: true
     property bool wallpaperSelectorOpen: false
     property bool workspaceShowNumbers: false
@@ -58,6 +59,10 @@ Singleton {
         dockUpdater ++;
     }
 
+    function superWasTapped() {
+        return Date.now() - superPressTime < Config.options.bar.workspaces.showNumberDelay;
+    }
+
     function removeDock(screenName) {
         delete docks[screenName];
         dockUpdater ++;
@@ -69,6 +74,7 @@ Singleton {
 
         onPressed: {
             root.superDown = true
+            root.superPressTime = Date.now()
         }
         onReleased: {
             root.superDown = false
