@@ -13,7 +13,7 @@ Scope {
 
     PanelWindow {
         id: panelWindow
-        visible: GlobalStates.sidebarRightOpen
+        visible: SwipeGesture.rightShown > 0
 
         function hide() {
             GlobalStates.sidebarRightOpen = false;
@@ -47,7 +47,7 @@ Scope {
 
         Loader {
             id: sidebarContentLoader
-            active: GlobalStates.sidebarRightOpen || Config?.options.sidebar.keepRightSidebarLoaded
+            active: SwipeGesture.rightShown > 0 || Config?.options.sidebar.keepRightSidebarLoaded
             anchors {
                 fill: parent
                 margins: Appearance.sizes.hyprlandGapsOut
@@ -57,6 +57,9 @@ Scope {
             height: parent.height - Appearance.sizes.hyprlandGapsOut * 2
 
             focus: GlobalStates.sidebarRightOpen
+            transform: Translate {
+                x: (1 - SwipeGesture.rightShown) * root.sidebarWidth
+            }
             Keys.onPressed: event => {
                 if (event.key === Qt.Key_Escape) {
                     panelWindow.hide();

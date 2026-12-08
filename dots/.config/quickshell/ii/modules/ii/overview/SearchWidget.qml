@@ -21,6 +21,10 @@ Item { // Wrapper
 
     property string searchingText: LauncherSearch.query
     property bool showResults: searchingText != ""
+    property alias background: searchWidgetContent
+    // Sizes without results: the bar's background, and this whole widget
+    readonly property real barHeight: searchBar.height + searchBar.verticalPadding * 2
+    readonly property real collapsedHeight: barHeight + searchBar.verticalPadding * 2 + Appearance.sizes.elevationMargin * 2
     implicitWidth: searchWidgetContent.implicitWidth + Appearance.sizes.elevationMargin * 2
     implicitHeight: searchWidgetContent.implicitHeight + searchBar.verticalPadding * 2 + Appearance.sizes.elevationMargin * 2
 

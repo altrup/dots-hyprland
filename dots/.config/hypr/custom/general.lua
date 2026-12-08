@@ -20,60 +20,29 @@ hl.gesture({
 hl.gesture({ fingers = 4, direction = "up", action = "unset" })
 hl.gesture({ fingers = 4, direction = "down", action = "unset" })
 
-local qsIpc = "qs -c $qsConfig ipc call"
-
 -- 3-finger swipes drive shell panels instead of moving the window
 hl.gesture({ fingers = 3, direction = "swipe", action = "unset" })
 
--- The shell exposes no way to read sidebar state, but each sidebar is a layer
--- surface that exists only while open, so ask Hyprland instead. Native query,
--- unlike io.popen, is safe to call from inside a callback.
-local function is_layer_open(namespace)
-    for _, layer in ipairs(hl.get_layers()) do
-        if layer.namespace == namespace then
-            return true
-        end
+-- Finger-following swipes: horizontal drags the sidebars along
+-- [right sidebar] <- none -> [left sidebar], vertical toggles the overview.
+-- The shell's SwipeGesture service reads these events and moves the panels.
+local function shell_swipe(direction, axis, key)
+    local function emit(phase, e, delta)
+        hl.dispatch(hl.dsp.event(string.format("shellswipe %s %s %d %d", axis, phase, e.time_ms or 0, delta or 0)))
     end
-    return false
+    hl.gesture({
+        fingers = 3,
+        direction = direction,
+        action = {
+            start = function(e) emit("start", e) end,
+            -- Hundredths of a px as an integer: no decimal separator to depend on the locale
+            update = function(e) emit("update", e, math.floor(e.delta[key] * 100 + 0.5)) end,
+            finish = function(e) emit("end", e) end,
+        },
+    })
 end
-
--- Horizontal swipes walk one notch along [right sidebar] <- none -> [left sidebar]
-hl.gesture({
-    fingers = 3,
-    direction = "right",
-    action = function()
-        if is_layer_open("quickshell:sidebarRight") then
-            hl.dispatch(hl.dsp.exec_cmd(qsIpc .. " sidebarRight close"))
-        elseif not is_layer_open("quickshell:sidebarLeft") then
-            hl.dispatch(hl.dsp.exec_cmd(qsIpc .. " sidebarLeft open"))
-        end
-    end
-})
-hl.gesture({
-    fingers = 3,
-    direction = "left",
-    action = function()
-        if is_layer_open("quickshell:sidebarLeft") then
-            hl.dispatch(hl.dsp.exec_cmd(qsIpc .. " sidebarLeft close"))
-        elseif not is_layer_open("quickshell:sidebarRight") then
-            hl.dispatch(hl.dsp.exec_cmd(qsIpc .. " sidebarRight open"))
-        end
-    end
-})
-hl.gesture({
-    fingers = 3,
-    direction = "up",
-    action = function()
-        hl.dispatch(hl.dsp.exec_cmd(qsIpc .. " search toggle"))
-    end
-})
-hl.gesture({
-    fingers = 3,
-    direction = "down",
-    action = function()
-        hl.dispatch(hl.dsp.exec_cmd(qsIpc .. " search toggle"))
-    end
-})
+shell_swipe("horizontal", "h", "x")
+shell_swipe("vertical", "v", "y")
 
 -- Mouse senses
 for i = 1, 2 do
