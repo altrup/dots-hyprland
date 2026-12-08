@@ -20,6 +20,9 @@ Singleton {
     // Time (ms) before the release over which the release speed is measured. A finger slows
     // down as it lifts off a touchscreen, so the last few updates alone read as a stop.
     readonly property int velocityWindow: 100
+    // A touch outside the open overview dismisses it, and can then become a swipe. Such a swipe
+    // starts within hyprgrass's long_press_delay (ms) of the touch; it must not open the overview again.
+    readonly property int dismissSwipeWindow: 500
     // Settle times (ms), for swipe release and keybind
     readonly property int openDuration: 270
     readonly property int closeDuration: 240
@@ -53,6 +56,8 @@ Singleton {
     property real startTime: 0
     // { t, delta } of each update of the swipe in progress
     property var samples: []
+    // Date.now() of the last time the overview closed by something other than a swipe
+    property real overviewClosedAt: 0
     // { ms, y1 } of a settle that continues at the release speed, set only while end() starts
     // the settle. null: standard settle.
     property var releaseLeft: null
@@ -92,6 +97,7 @@ Singleton {
     Settle on searchClear {}
 
     function start(newAxis, timeMs) {
+        if (newAxis === "v" && Date.now() - overviewClosedAt < dismissSwipeWindow) return;
         leftActive = GlobalStates.sidebarLeftOpen || !GlobalStates.sidebarRightOpen;
         rightActive = GlobalStates.sidebarRightOpen || !GlobalStates.sidebarLeftOpen;
         startLeft = dragLeft = leftShown;
@@ -158,6 +164,14 @@ Singleton {
         animate = true;
         axis = "";
         releaseLeft = releaseRight = releaseOverview = null;
+    }
+
+    Connections {
+        target: GlobalStates
+        function onOverviewOpenChanged() {
+            // axis is still set while end() closes the overview
+            if (!GlobalStates.overviewOpen && root.axis === "") root.overviewClosedAt = Date.now();
+        }
     }
 
     Connections {
