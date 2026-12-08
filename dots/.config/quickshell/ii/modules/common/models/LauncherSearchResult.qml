@@ -29,4 +29,8 @@ QtObject {
 
     // Extra stuff to allow for more flexibility
     property string category: type
+
+    // Identity across searches. The result list keeps the row of a result whose key stays,
+    // so a new query builds only the rows that are new.
+    readonly property string key: `${type}:${id || rawValue || name}`
 }
