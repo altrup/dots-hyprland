@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.services
 import qs.modules.common
+import qs.modules.common.functions
 import qs.modules.common.widgets
 
 RippleButton {
@@ -24,6 +25,9 @@ RippleButton {
     colBackgroundToggledHover: Appearance.colors.colSecondaryContainerHover
     colRippleToggled: Appearance.colors.colSecondaryContainerActive
     toggled: GlobalStates.sidebarLeftOpen
+    // The highlight is the sidebar's position, with no fade of its own while the sidebar moves
+    animateColor: SwipeGesture.leftShown % 1 === 0
+    buttonColor: ColorUtils.mix(hovered ? colBackgroundToggledHover : colBackgroundToggled, hovered ? colBackgroundHover : colBackground, SwipeGesture.leftShown)
 
     onPressed: {
         GlobalStates.sidebarLeftOpen = !GlobalStates.sidebarLeftOpen;

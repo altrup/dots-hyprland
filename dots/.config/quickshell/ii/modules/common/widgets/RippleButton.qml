@@ -18,6 +18,8 @@ Button {
     property real buttonEffectiveRadius: root.down ? root.buttonRadiusPressed : root.buttonRadius
     property int rippleDuration: 1200
     property bool rippleEnabled: true
+    // Off for a color that follows another animation: the fade restarts on each change and never catches up
+    property bool animateColor: true
     property var downAction // When left clicking (down)
     property var releaseAction // When left clicking (release)
     property var altAction // When right clicking
@@ -138,6 +140,7 @@ Button {
 
         color: root.buttonColor
         Behavior on color {
+            enabled: root.animateColor
             animation: Appearance?.animation.elementMoveFast.colorAnimation.createObject(this)
         }
 
