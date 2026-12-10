@@ -164,6 +164,7 @@ hl.layer_rule({ match = { namespace = "quickshell:verticalBar" }, animation = "s
 hl.layer_rule({ match = { namespace = "quickshell:bar" }, order = 0})
 hl.layer_rule({ match = { namespace = "quickshell:verticalBar" }, order = 0})
 hl.layer_rule({ match = { namespace = "quickshell:sidebarLeft" }, order = -1})
+hl.layer_rule({ match = { namespace = "quickshell:sidebarRight" }, order = -1})
 hl.layer_rule({ match = { namespace = "quickshell:overview" }, order = -2})
 hl.layer_rule({ match = { namespace = "quickshell:osk" }, order = -3})
 hl.layer_rule({ match = { namespace = "quickshell:dock" }, order = -4})
