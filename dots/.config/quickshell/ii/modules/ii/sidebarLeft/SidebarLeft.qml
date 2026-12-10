@@ -101,7 +101,7 @@ Scope { // Scope
             WlrLayershell.namespace: "quickshell:sidebarLeft"
             WlrLayershell.layer: WlrLayer.Overlay
             // Hyprland 0.49: OnDemand is Exclusive, Exclusive just breaks click-outside-to-close
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+            WlrLayershell.keyboardFocus: GlobalStates.sidebarLeftOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
             color: "transparent"
 
             anchors {
@@ -114,11 +114,16 @@ Scope { // Scope
                 item: sidebarLeftBackground
             }
 
-            onVisibleChanged: {
-                if (visible) {
-                    GlobalFocusGrab.addDismissable(panelWindow);
-                } else {
-                    GlobalFocusGrab.removeDismissable(panelWindow);
+            // The open state and not visible: a swipe shows the sidebar before it counts as open,
+            // and must not take the focus until its release opens it
+            Connections {
+                target: GlobalStates
+                function onSidebarLeftOpenChanged() {
+                    if (GlobalStates.sidebarLeftOpen) {
+                        GlobalFocusGrab.addDismissable(panelWindow);
+                    } else {
+                        GlobalFocusGrab.removeDismissable(panelWindow);
+                    }
                 }
             }
             Connections {
