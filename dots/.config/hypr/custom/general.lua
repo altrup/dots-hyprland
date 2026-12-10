@@ -80,7 +80,6 @@ hl.config({
     plugin = {
         hyprgrass = {
             sensitivity = 5.0,
-            -- dismissSwipeWindow in the shell's SwipeGesture service must be at least this
             long_press_delay = 500,
             resize_on_border_long_press = true,
             edge_margin = 10,

@@ -20,9 +20,10 @@ Singleton {
     // Time (ms) before the release over which the release speed is measured. A finger slows
     // down as it lifts off a touchscreen, so the last few updates alone read as a stop.
     readonly property int velocityWindow: 100
-    // A touch outside the open overview dismisses it, and can then become a swipe. Such a swipe
-    // starts within hyprgrass's long_press_delay (ms) of the touch; it must not open the overview again.
-    readonly property int dismissSwipeWindow: 500
+    // A touch outside the open overview dismisses it, and can then become a swipe that must not
+    // open the overview again. Shorter than hyprgrass's long_press_delay, the limit for such a swipe:
+    // a touch that rests longer than this (ms) before it moves is rare, and a new swipe must not wait.
+    readonly property int dismissSwipeWindow: 200
     // Settle times (ms) of a keybind toggle
     readonly property int openDuration: 270
     readonly property int closeDuration: 240
