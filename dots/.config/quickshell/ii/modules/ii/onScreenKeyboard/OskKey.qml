@@ -17,6 +17,7 @@ RippleButton {
     property bool isEnter: (key.toLowerCase() == "enter" || key.toLowerCase() == "return")
     property real baseWidth: 45
     property real baseHeight: 45
+    property real gap: 0 // Visible space around the key that is part of its press area
     property var widthMultiplier: ({
         "normal": 1,
         "fn": 1,
@@ -38,8 +39,12 @@ RippleButton {
     enabled: shape != "empty"
     colBackground: shape == "empty" ? ColorUtils.transparentize(Appearance.colors.colLayer1) : Appearance.colors.colLayer1
     buttonRadius: Appearance.rounding.small
-    implicitWidth: baseWidth * widthMultiplier[shape] || baseWidth
-    implicitHeight: baseHeight * heightMultiplier[shape] || baseHeight
+    implicitWidth: (baseWidth * widthMultiplier[shape] || baseWidth) + gap
+    implicitHeight: (baseHeight * heightMultiplier[shape] || baseHeight) + gap
+    topInset: gap / 2
+    bottomInset: gap / 2
+    leftInset: gap / 2
+    rightInset: gap / 2
     Layout.fillWidth: shape == "space" || shape == "expand"
 
     Connections {

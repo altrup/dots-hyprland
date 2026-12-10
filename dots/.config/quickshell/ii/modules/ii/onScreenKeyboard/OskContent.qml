@@ -10,14 +10,16 @@ Item {
         ? Config.options?.osk.layout 
         : Layouts.defaultLayout
     property var currentLayout: layouts[activeLayoutName]
+    readonly property real keyGap: 5 // Visible space between keys
 
-    implicitWidth: keyRows.implicitWidth
-    implicitHeight: keyRows.implicitHeight
+    implicitWidth: keyRows.implicitWidth - keyGap
+    implicitHeight: keyRows.implicitHeight - keyGap
 
     ColumnLayout {
         id: keyRows
         anchors.fill: parent
-        spacing: 5
+        anchors.margins: -keyGap / 2
+        spacing: 0 // Each key holds half of the gap around it, so a press in the gap goes to the nearest key
 
         Repeater {
             model: root.currentLayout.keys
@@ -25,7 +27,7 @@ Item {
             delegate: RowLayout {
                 id: keyRow
                 required property var modelData
-                spacing: 5
+                spacing: 0
                 
                 Repeater {
                     model: modelData
@@ -33,6 +35,7 @@ Item {
                     delegate: OskKey { 
                         required property var modelData
                         keyData: modelData
+                        gap: root.keyGap
                     }
                 }
             }
