@@ -93,8 +93,24 @@ Item { // Window
     ScreencopyView {
         id: windowPreview
         anchors.fill: parent
-        captureSource: SwipeGesture.overviewVisible ? root.toplevel : null
+        captureSource: SwipeGesture.overviewVisible && armed ? root.toplevel : null
         live: true
+
+        // Hyprland fails the capture of a window while it resizes it, as when the bar shows
+        // over a fullscreen window and changes the reserved area. The view gives no signal
+        // for that, so the capture restarts until it has a frame.
+        property bool armed: true
+        property bool hadContent: false
+        onHasContentChanged: if (hasContent) hadContent = true
+        Timer {
+            running: SwipeGesture.overviewVisible && !windowPreview.hasContent
+            repeat: true
+            interval: 50
+            onTriggered: {
+                windowPreview.armed = false;
+                Qt.callLater(() => windowPreview.armed = true);
+            }
+        }
 
         // Color overlay for interactions
         Rectangle {
@@ -140,5 +156,13 @@ Item { // Window
                 animation: Appearance.animation.elementMoveEnter.numberAnimation.createObject(this)
             }
         }
+    }
+
+    // Shows the preview. It keeps the last frame while a failed capture restarts.
+    ShaderEffectSource {
+        anchors.fill: parent
+        sourceItem: windowPreview
+        hideSource: true
+        live: windowPreview.hasContent || !windowPreview.hadContent
     }
 }
