@@ -94,7 +94,10 @@ Singleton {
     Settle on leftShown {}
     Settle on rightShown {}
     Settle on overviewShown {}
-    Settle on searchClear {}
+    Settle on searchClear {
+        // A query set before the overview opens must not show the grid on its way out
+        enabled: !root.following && root.overviewShown > 0
+    }
 
     FrameAnimation {
         running: root.following
