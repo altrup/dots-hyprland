@@ -20,10 +20,13 @@ Scope {
         property string searchingText: ""
         readonly property HyprlandMonitor monitor: Hyprland.monitorFor(panelWindow.screen)
         property bool monitorIsFocused: (Hyprland.focusedMonitor?.id == monitor?.id)
-        visible: SwipeGesture.overviewVisible
-        onVisibleChanged: {
-            // Opened by a swipe: the open handler below, which clears the last search, runs only on release
-            if (visible && !GlobalStates.overviewOpen) searchWidget.cancelSearch();
+        // Always mapped: to map the surface at the start of a swipe delays its first two frames
+        Connections {
+            target: SwipeGesture
+            function onOverviewVisibleChanged() {
+                // Opened by a swipe: the open handler below, which clears the last search, runs only on release
+                if (SwipeGesture.overviewVisible && !GlobalStates.overviewOpen) searchWidget.cancelSearch();
+            }
         }
 
         WlrLayershell.namespace: "quickshell:overview"
