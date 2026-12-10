@@ -23,27 +23,39 @@ Singleton {
     // A touch outside the open overview dismisses it, and can then become a swipe. Such a swipe
     // starts within hyprgrass's long_press_delay (ms) of the touch; it must not open the overview again.
     readonly property int dismissSwipeWindow: 500
-    // Settle times (ms), for swipe release and keybind
+    // Settle times (ms) of a keybind toggle
     readonly property int openDuration: 270
     readonly property int closeDuration: 240
-    // Settle time (ms) after a swipe release, and its lower limit for a fast flick
-    readonly property int releaseDuration: 300
-    readonly property int minReleaseDuration: 100
+    // Rate (1/s) of the critically damped spring that moves the panels during a swipe and its
+    // settle. Higher keeps a panel closer to the fingers. Lower hides more of the slowdown of
+    // fingers that lift off, which would show as a dip in speed before the settle.
+    readonly property real followRate: 60
 
+    // Where each panel goes: the finger position during a swipe, else its open or closed end
+    readonly property real targetLeft: axis === "h" && leftActive ? dragLeft : (GlobalStates.sidebarLeftOpen ? 1 : 0)
+    readonly property real targetRight: axis === "h" && rightActive ? dragRight : (GlobalStates.sidebarRightOpen ? 1 : 0)
+    readonly property real targetOverview: axis === "v" ? dragOverview : (GlobalStates.overviewOpen ? 1 : 0)
     // Shown fraction of each panel: 0 hidden, 1 open
-    property real leftShown: axis === "h" && leftActive ? dragLeft : (GlobalStates.sidebarLeftOpen ? 1 : 0)
-    property real rightShown: axis === "h" && rightActive ? dragRight : (GlobalStates.sidebarRightOpen ? 1 : 0)
-    property real overviewShown: axis === "v" ? dragOverview : (GlobalStates.overviewOpen ? 1 : 0)
+    property real leftShown: following ? posLeft : targetLeft
+    property real rightShown: following ? posRight : targetRight
+    property real overviewShown: following ? posOverview : targetOverview
     // A swipe shows the overview panel before it counts as open, and the slide out outlasts it
     readonly property bool overviewVisible: GlobalStates.overviewOpen || overviewShown > 0
     // The workspace grid hides behind the search bar while there is a query
     property real searchClear: LauncherSearch.query === "" ? 1 : 0
     readonly property real overviewGridShown: overviewShown * searchClear
 
-    // Axis of the swipe in progress: "h", "v", or "" for none
+    // Axis of the swipe with fingers down: "h", "v", or "" for none
     property string axis: ""
-    // Separate from axis so that it is already set when the bindings above re-evaluate
-    property bool animate: true
+    // The spring moves the panels: from the start of a swipe until they rest after its release
+    property bool following: false
+    property real posLeft: 0
+    property real posRight: 0
+    property real posOverview: 0
+    // Shown fraction per second
+    property real velLeft: 0
+    property real velRight: 0
+    property real velOverview: 0
     property real dragLeft: 0
     property real dragRight: 0
     property real startLeft: 0
@@ -58,11 +70,6 @@ Singleton {
     property var samples: []
     // Date.now() of the last time the overview closed by something other than a swipe
     property real overviewClosedAt: 0
-    // { ms, y1 } of a settle that continues at the release speed, set only while end() starts
-    // the settle. null: standard settle.
-    property var releaseLeft: null
-    property var releaseRight: null
-    property var releaseOverview: null
 
     // A closed sidebar stays out of the swipe while the other one is open, so one swipe
     // moves one notch along [right] <- none -> [left]. Set from the open state and not from
@@ -70,44 +77,70 @@ Singleton {
     property bool leftActive: true
     property bool rightActive: true
 
-    // Decelerate in, accelerate out, as Hyprland's layer animations and the theme's enter/exit do.
-    // After a swipe release, continue from the release speed in both directions.
+    // Keybind toggles decelerate in and accelerate out, as Hyprland's layer animations and the
+    // theme's enter/exit do
     component Settle: Behavior {
         id: settle
-        property var release: null
-        enabled: root.animate
+        enabled: !root.following
         // targetValue and not the open state: it is set before the animation starts
         readonly property bool opening: targetValue > 0.5
         NumberAnimation {
-            duration: settle.release ? settle.release.ms : (settle.opening ? root.openDuration : root.closeDuration)
+            duration: settle.opening ? root.openDuration : root.closeDuration
             easing.type: Easing.BezierSpline
-            easing.bezierCurve: settle.release ? [1 / 3, settle.release.y1, 2 / 3, 1, 1, 1]
-                : (settle.opening ? Appearance.animationCurves.emphasizedDecel : Appearance.animationCurves.emphasizedAccel)
+            easing.bezierCurve: settle.opening ? Appearance.animationCurves.emphasizedDecel : Appearance.animationCurves.emphasizedAccel
         }
     }
-    Settle on leftShown {
-        release: root.releaseLeft
-    }
-    Settle on rightShown {
-        release: root.releaseRight
-    }
-    Settle on overviewShown {
-        release: root.releaseOverview
-    }
+    Settle on leftShown {}
+    Settle on rightShown {}
+    Settle on overviewShown {}
     Settle on searchClear {}
+
+    FrameAnimation {
+        running: root.following
+        onTriggered: root.step(frameTime)
+    }
+
+    // Exact step of a critically damped spring: stable for any dt, and its speed has no jumps
+    // when the target changes from the fingers to the open or closed end
+    function spring(pos, vel, target, dt) {
+        const offset = pos - target;
+        const c = vel + followRate * offset;
+        const decay = Math.exp(-followRate * dt);
+        const next = target + (offset + c * dt) * decay;
+        // A fast release can carry the panel past its end
+        if (next <= 0 || next >= 1) return [Math.max(0, Math.min(1, next)), 0];
+        return [next, (vel - followRate * c * dt) * decay];
+    }
+
+    function step(dt) {
+        [posLeft, velLeft] = spring(posLeft, velLeft, targetLeft, dt);
+        [posRight, velRight] = spring(posRight, velRight, targetRight, dt);
+        [posOverview, velOverview] = spring(posOverview, velOverview, targetOverview, dt);
+        const resting = (pos, vel, target) => Math.abs(pos - target) < 0.001 && Math.abs(vel) < 0.01;
+        if (axis === "" && resting(posLeft, velLeft, targetLeft) && resting(posRight, velRight, targetRight)
+                && resting(posOverview, velOverview, targetOverview))
+            following = false;
+    }
 
     function start(newAxis, timeMs) {
         if (newAxis === "v" && Date.now() - overviewClosedAt < dismissSwipeWindow) return;
         leftActive = GlobalStates.sidebarLeftOpen || !GlobalStates.sidebarRightOpen;
         rightActive = GlobalStates.sidebarRightOpen || !GlobalStates.sidebarLeftOpen;
-        startLeft = dragLeft = leftShown;
-        startRight = dragRight = rightShown;
-        startOverview = dragOverview = overviewShown;
+        // A swipe that starts during the settle of the last one keeps the panels' speed
+        if (!following) {
+            posLeft = leftShown;
+            posRight = rightShown;
+            posOverview = overviewShown;
+            velLeft = velRight = velOverview = 0;
+            following = true;
+        }
+        startLeft = dragLeft = posLeft;
+        startRight = dragRight = posRight;
+        startOverview = dragOverview = posOverview;
         overviewOpening = !GlobalStates.overviewOpen;
         travel = 0;
         startTime = timeMs;
         samples = [];
-        animate = false;
         axis = newAxis;
     }
 
@@ -134,36 +167,14 @@ Singleton {
         const moved = samples.reduce((sum, s) => s.t > timeMs - velocityWindow ? sum + s.delta : sum, 0);
         const v = elapsed > 0 ? 1000 * moved / elapsed : 0;
         // direction: sign of finger movement that opens the panel
-        const settle = (shown, direction) => {
-            const speed = v * direction / swipeDistance; // shown fraction per second
-            const open = Math.abs(v) > flickSpeed ? speed > 0 : shown > 0.5;
-            const remaining = (open ? 1 : 0) - shown;
-            // Release speed toward the target, per remaining distance (1/s). 0 if the fingers moved away from it.
-            const toward = remaining ? Math.max(0, speed / remaining) : 0;
-            // The curve (1/3, y1) (2/3, 1) starts at 3 * y1 times its mean speed and ends at rest.
-            // y1 makes it start at the release speed; a flick too fast for that shortens the settle.
-            const ms = Math.max(minReleaseDuration, Math.min(releaseDuration, 3000 / toward));
-            return { open, release: { ms, y1: Math.min(1, toward * ms / 3000) } };
-        };
+        const opens = (shown, direction) => Math.abs(v) > flickSpeed ? v * direction > 0 : shown > 0.5;
         if (axis === "v") {
-            const overview = settle(dragOverview, (overviewOpening ? 1 : -1) * Math.sign(travel));
-            GlobalStates.overviewOpen = overview.open;
-            releaseOverview = overview.release;
+            GlobalStates.overviewOpen = opens(dragOverview, (overviewOpening ? 1 : -1) * Math.sign(travel));
         } else {
-            if (leftActive) {
-                const left = settle(dragLeft, 1);
-                GlobalStates.sidebarLeftOpen = left.open;
-                releaseLeft = left.release;
-            }
-            if (rightActive) {
-                const right = settle(dragRight, -1);
-                GlobalStates.sidebarRightOpen = right.open;
-                releaseRight = right.release;
-            }
+            if (leftActive) GlobalStates.sidebarLeftOpen = opens(dragLeft, 1);
+            if (rightActive) GlobalStates.sidebarRightOpen = opens(dragRight, -1);
         }
-        animate = true;
         axis = "";
-        releaseLeft = releaseRight = releaseOverview = null;
     }
 
     Connections {
