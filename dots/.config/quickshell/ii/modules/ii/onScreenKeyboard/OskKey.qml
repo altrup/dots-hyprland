@@ -17,6 +17,7 @@ RippleButton {
     property bool isEnter: (key.toLowerCase() == "enter" || key.toLowerCase() == "return")
     property real baseWidth: 45
     property real baseHeight: 45
+    property real gap: 0 // Visible space around the key that is part of its press area
     property var widthMultiplier: ({
         "normal": 1,
         "fn": 1,
@@ -49,8 +50,12 @@ RippleButton {
     buttonRadius: Appearance.rounding.small
     Layout.fillWidth: true
     Layout.fillHeight: true
-    Layout.preferredWidth: baseWidth * (widthMultiplier[shape] ?? 1) + (widthAddition[shape] ?? 0)
-    Layout.preferredHeight: baseHeight * (heightMultiplier[shape] ?? 1)
+    Layout.preferredWidth: baseWidth * (widthMultiplier[shape] ?? 1) + (widthAddition[shape] ?? 0) + gap
+    Layout.preferredHeight: baseHeight * (heightMultiplier[shape] ?? 1) + gap
+    topInset: gap / 2
+    bottomInset: gap / 2
+    leftInset: gap / 2
+    rightInset: gap / 2
 
     Connections {
         target: Ydotool
