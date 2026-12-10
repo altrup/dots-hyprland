@@ -13,7 +13,11 @@ Scope {
 
     PanelWindow {
         id: panelWindow
-        visible: SwipeGesture.rightShown > 0
+        // Always mapped: to map the surface at the start of a swipe delays its first frames
+        mask: SwipeGesture.rightShown > 0 ? null : noInput
+        Region {
+            id: noInput
+        }
 
         function hide() {
             GlobalStates.sidebarRightOpen = false;
@@ -53,6 +57,7 @@ Scope {
 
         Loader {
             id: sidebarContentLoader
+            visible: SwipeGesture.rightShown > 0
             active: SwipeGesture.rightShown > 0 || Config?.options.sidebar.keepRightSidebarLoaded
             anchors {
                 fill: parent

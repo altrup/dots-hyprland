@@ -86,8 +86,9 @@ Scope { // Scope
         
         sourceComponent: PanelWindow { // Window
             id: panelWindow
-            visible: SwipeGesture.leftShown > 0
-            
+            // Always mapped: to map the surface at the start of a swipe delays its first frames
+            readonly property bool shown: SwipeGesture.leftShown > 0
+
             property real sidebarWidth: GlobalStates.sidebarLeftExtended ? Appearance.sizes.sidebarWidthExtended : Appearance.sizes.sidebarWidth
             property var contentParent: sidebarLeftBackground
 
@@ -96,7 +97,7 @@ Scope { // Scope
             }
 
             exclusionMode: ExclusionMode.Normal
-            exclusiveZone: root.pin ? sidebarWidth : 0
+            exclusiveZone: root.pin && shown ? sidebarWidth : 0
             implicitWidth: Appearance.sizes.sidebarWidthExtended + Appearance.sizes.elevationMargin
             WlrLayershell.namespace: "quickshell:sidebarLeft"
             WlrLayershell.layer: WlrLayer.Overlay
@@ -111,7 +112,7 @@ Scope { // Scope
             }
 
             mask: Region {
-                item: sidebarLeftBackground
+                item: panelWindow.shown ? sidebarLeftBackground : null
             }
 
             // The open state and not visible: a swipe shows the sidebar before it counts as open,
@@ -135,11 +136,13 @@ Scope { // Scope
 
             // Content
             StyledRectangularShadow {
+                visible: panelWindow.shown
                 target: sidebarLeftBackground
                 radius: sidebarLeftBackground.radius
             }
             Rectangle {
                 id: sidebarLeftBackground
+                visible: panelWindow.shown
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.topMargin: Appearance.sizes.hyprlandGapsOut
