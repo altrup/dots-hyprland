@@ -88,6 +88,8 @@ Scope { // Scope
             id: panelWindow
             // Always mapped: to map the surface at the start of a swipe delays its first frames
             screen: SwipePanels.left.screen
+            // The compositor closes the surface when its monitor goes away, which hides the window
+            onVisibleChanged: if (!visible) Qt.callLater(() => visible = true)
             readonly property bool shown: SwipePanels.left.shown > 0
 
             property real sidebarWidth: GlobalStates.sidebarLeftExtended ? Appearance.sizes.sidebarWidthExtended : Appearance.sizes.sidebarWidth

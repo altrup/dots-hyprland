@@ -15,6 +15,8 @@ Scope {
         id: panelWindow
         // Always mapped: to map the surface at the start of a swipe delays its first frames
         screen: SwipePanels.right.screen
+        // The compositor closes the surface when its monitor goes away, which hides the window
+        onVisibleChanged: if (!visible) Qt.callLater(() => visible = true)
         mask: SwipePanels.right.shown > 0 ? null : noInput
         Region {
             id: noInput

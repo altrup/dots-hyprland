@@ -29,6 +29,8 @@ Scope {
         property bool monitorIsFocused: (Hyprland.focusedMonitor?.id == monitor?.id)
         // Always mapped: to map the surface at the start of a swipe delays its first two frames
         screen: SwipePanels.overview.screen
+        // The compositor closes the surface when its monitor goes away, which hides the window
+        onVisibleChanged: if (!visible) Qt.callLater(() => visible = true)
         Connections {
             target: SwipePanels.overview
             function onVisibleChanged() {
