@@ -18,6 +18,8 @@ Singleton {
     // Time (ms) before the release over which the release speed is measured. A finger slows
     // down as it lifts off a touchscreen, so the last few updates alone read as a stop.
     readonly property int velocityWindow: 100
+    // Travel from the start point after which the swipe locks to its direction
+    readonly property real lockDistance: 10
     // Settle times (ms) of a keybind toggle
     readonly property int openDuration: 270
     readonly property int closeDuration: 240
@@ -32,6 +34,8 @@ Singleton {
     // The spring moves the panels: from the start of a swipe until they rest after its release
     property bool following: false
     property real travel: 0
+    // Sign of travel that the swipe is locked to, 0 before the lock
+    property int lockSign: 0
     property real startTime: 0
     // { t, delta } of each update of the swipe in progress
     property var samples: []
@@ -89,6 +93,7 @@ Singleton {
             t.opening = !t.open;
         }
         travel = 0;
+        lockSign = 0;
         startTime = timeMs;
         samples = [];
         orientation = newOrientation;
@@ -100,6 +105,20 @@ Singleton {
         // The first update comes with the start and holds travel from before it
         if (timeMs > startTime) samples.push({ t: timeMs, delta });
         travel = Math.max(-swipeDistance, Math.min(swipeDistance, travel + delta));
+        // Travel past lockDistance locks the swipe to its direction and to the
+        // tracks which that direction moves. Fingers that go back stop at the start point:
+        // they undo the swipe, and do not move another panel.
+        if (lockSign === 0 && Math.abs(travel) > lockDistance) {
+            const sign = Math.sign(travel);
+            const moves = t => t.openDirection === 0 || (t.openDirection * sign > 0 ? t.start < 1 : t.start > 0);
+            const taking = tracks.filter(t => t.orientation === orientation && t.active);
+            // No lock in a direction that moves nothing, or the swipe could not go the other way
+            if (taking.some(moves)) {
+                lockSign = sign;
+                for (const t of taking) t.active = moves(t);
+            }
+        }
+        if (lockSign !== 0) travel = lockSign > 0 ? Math.max(0, travel) : Math.min(0, travel);
         const d = travel / swipeDistance;
         for (const t of tracks) {
             if (t.orientation !== orientation || !t.active) continue;
@@ -116,9 +135,14 @@ Singleton {
         const v = elapsed > 0 ? 1000 * moved / elapsed : 0;
         for (const t of tracks) {
             if (t.orientation !== orientation || !t.active) continue;
-            // Sign of the finger movement that opens the panel
-            const direction = t.openDirection || (t.opening ? 1 : -1) * Math.sign(travel);
-            t.released(Math.abs(v) > flickSpeed ? v * direction > 0 : t.drag > 0.5);
+            let opens = t.drag > 0.5;
+            if (Math.abs(v) > flickSpeed) {
+                // A flick back to the start point undoes the swipe
+                if (v * lockSign < 0) opens = !t.opening;
+                else if (t.openDirection !== 0) opens = v * t.openDirection > 0;
+                else if (lockSign !== 0) opens = t.opening;
+            }
+            t.released(opens);
         }
         orientation = 0;
     }

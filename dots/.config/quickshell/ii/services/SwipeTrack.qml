@@ -27,6 +27,7 @@ QtObject {
 
     // State of the swipe and of the spring, owned by SwipeGesture
     property bool active: true
+    // The panel was closed at the start of the swipe
     property bool opening: true
     property real start: 0
     property real drag: 0
