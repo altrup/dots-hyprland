@@ -28,19 +28,26 @@ Item { // Window
         return (widgetHeight * monitorData.scale) / (monitorHeight * widgetMonitor.scale);
     }
     property real initX: {
-        return Math.max((windowData?.at[0] - (monitorData?.x ?? 0) - monitorData?.reserved[0]) * widthRatio * root.scale, 0) + xOffset;
+        return Math.max((windowData?.at[0] - (monitorData?.x ?? 0) - monitorData?.reserved[0]) * widthRatio * root.scale, 0) + xOffset + fitShiftX;
     }
 
     property real initY: {
-        return Math.max((windowData?.at[1] - (monitorData?.y ?? 0) - monitorData?.reserved[1]) * heightRatio * root.scale, 0) + yOffset;
+        return Math.max((windowData?.at[1] - (monitorData?.y ?? 0) - monitorData?.reserved[1]) * heightRatio * root.scale, 0) + yOffset + fitShiftY;
     }
     property real xOffset: 0
     property real yOffset: 0
     property var widgetMonitor
     property int widgetMonitorId: widgetMonitor.id
 
-    property var targetWindowWidth: windowData?.size[0] * scale * widthRatio
-    property var targetWindowHeight: windowData?.size[1] * scale * heightRatio
+    // A fullscreen window covers the reserved area, which its workspace cell does not include:
+    // its preview gets smaller with its proportions to fit the cell, and goes in the center
+    property real cellWidth: Infinity
+    property real cellHeight: Infinity
+    readonly property real fit: windowData?.fullscreen === 2 ? Math.min(1, cellWidth / (windowData?.size[0] * scale * widthRatio), cellHeight / (windowData?.size[1] * scale * heightRatio)) : 1
+    readonly property real fitShiftX: fit < 1 ? (cellWidth - targetWindowWidth) / 2 : 0
+    readonly property real fitShiftY: fit < 1 ? (cellHeight - targetWindowHeight) / 2 : 0
+    property var targetWindowWidth: windowData?.size[0] * scale * widthRatio * fit
+    property var targetWindowHeight: windowData?.size[1] * scale * heightRatio * fit
     property bool hovered: false
     property bool pressed: false
 
