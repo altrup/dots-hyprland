@@ -26,8 +26,8 @@ RippleButton {
     colRippleToggled: Appearance.colors.colSecondaryContainerActive
     toggled: GlobalStates.sidebarLeftOpen
     // The highlight is the sidebar's position, with no fade of its own while the sidebar moves
-    animateColor: SwipeGesture.leftShown % 1 === 0
-    buttonColor: ColorUtils.mix(hovered ? colBackgroundToggledHover : colBackgroundToggled, hovered ? colBackgroundHover : colBackground, SwipeGesture.leftShown)
+    animateColor: SwipePanels.left.shown % 1 === 0
+    buttonColor: ColorUtils.mix(hovered ? colBackgroundToggledHover : colBackgroundToggled, hovered ? colBackgroundHover : colBackground, SwipePanels.left.shown)
 
     onPressed: {
         GlobalStates.sidebarLeftOpen = !GlobalStates.sidebarLeftOpen;

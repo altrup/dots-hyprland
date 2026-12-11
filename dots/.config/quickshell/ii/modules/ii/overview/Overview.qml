@@ -14,6 +14,13 @@ import Quickshell.Hyprland
 Scope {
     id: overviewScope
     property bool dontAutoCancelSearch: false
+    // The workspace grid hides behind the search bar while there is a query
+    property real searchClear: LauncherSearch.query === "" ? 1 : 0
+    readonly property real gridShown: SwipePanels.overview.shown * searchClear
+    PanelSettle on searchClear {
+        // A query set before the overview opens must not show the grid on its way out
+        enabled: !SwipeGesture.following && SwipePanels.overview.shown > 0
+    }
 
     PanelWindow {
         id: panelWindow
@@ -22,10 +29,10 @@ Scope {
         property bool monitorIsFocused: (Hyprland.focusedMonitor?.id == monitor?.id)
         // Always mapped: to map the surface at the start of a swipe delays its first two frames
         Connections {
-            target: SwipeGesture
-            function onOverviewVisibleChanged() {
+            target: SwipePanels.overview
+            function onVisibleChanged() {
                 // Opened by a swipe: the open handler below, which clears the last search, runs only on release
-                if (SwipeGesture.overviewVisible && !GlobalStates.overviewOpen) searchWidget.cancelSearch();
+                if (SwipePanels.overview.visible && !GlobalStates.overviewOpen) searchWidget.cancelSearch();
             }
         }
 
@@ -37,7 +44,7 @@ Scope {
         mask: Region {
             item: GlobalStates.overviewOpen ? columnLayout : null
             Region {
-                item: GlobalStates.overviewOpen && SwipeGesture.searchClear === 1 ? overviewLoader : null
+                item: GlobalStates.overviewOpen && overviewScope.searchClear === 1 ? overviewLoader : null
             }
         }
 
@@ -83,14 +90,14 @@ Scope {
             id: overviewLoader
             anchors.horizontalCenter: parent.horizontalCenter
             y: columnLayout.y + searchWidget.collapsedHeight + columnLayout.spacing
-            visible: SwipeGesture.overviewVisible
-            active: SwipeGesture.overviewVisible && (Config?.options.overview.enable ?? true) && SwipeGesture.searchClear > 0
+            visible: SwipePanels.overview.visible
+            active: SwipePanels.overview.visible && (Config?.options.overview.enable ?? true) && overviewScope.searchClear > 0
             width: active ? implicitWidth : 0
             height: active ? implicitHeight : 0
 
             // The overview grows out from behind the search bar, from the bar's size to its own
             function grow(barSize, ownSize) {
-                const shown = SwipeGesture.overviewGridShown;
+                const shown = overviewScope.gridShown;
                 return ownSize > 0 ? shown + (1 - shown) * barSize / ownSize : 1;
             }
             transform: [
@@ -101,7 +108,7 @@ Scope {
                     yScale: overviewLoader.grow(searchWidget.barHeight, overviewLoader.height - Appearance.sizes.elevationMargin * 2)
                 },
                 Translate {
-                    y: columnSlide.y - (1 - SwipeGesture.overviewGridShown) * (overviewLoader.y - columnLayout.y)
+                    y: columnSlide.y - (1 - overviewScope.gridShown) * (overviewLoader.y - columnLayout.y)
                 }
             ]
             sourceComponent: OverviewWidget {
@@ -111,7 +118,7 @@ Scope {
 
         Column {
             id: columnLayout
-            visible: SwipeGesture.overviewVisible
+            visible: SwipePanels.overview.visible
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 top: parent.top
@@ -119,7 +126,7 @@ Scope {
             // The search bar slides in from above the screen
             transform: Translate {
                 id: columnSlide
-                y: -(1 - SwipeGesture.overviewShown) * (columnLayout.y + searchWidget.height)
+                y: -(1 - SwipePanels.overview.shown) * (columnLayout.y + searchWidget.height)
             }
             spacing: -8
 

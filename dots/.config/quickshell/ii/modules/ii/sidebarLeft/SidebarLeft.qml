@@ -87,7 +87,7 @@ Scope { // Scope
         sourceComponent: PanelWindow { // Window
             id: panelWindow
             // Always mapped: to map the surface at the start of a swipe delays its first frames
-            readonly property bool shown: SwipeGesture.leftShown > 0
+            readonly property bool shown: SwipePanels.left.shown > 0
 
             property real sidebarWidth: GlobalStates.sidebarLeftExtended ? Appearance.sizes.sidebarWidthExtended : Appearance.sizes.sidebarWidth
             property var contentParent: sidebarLeftBackground
@@ -146,7 +146,7 @@ Scope { // Scope
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.topMargin: Appearance.sizes.hyprlandGapsOut
-                anchors.leftMargin: Appearance.sizes.hyprlandGapsOut - (1 - SwipeGesture.leftShown) * panelWindow.sidebarWidth
+                anchors.leftMargin: Appearance.sizes.hyprlandGapsOut - (1 - SwipePanels.left.shown) * panelWindow.sidebarWidth
                 width: panelWindow.sidebarWidth - Appearance.sizes.hyprlandGapsOut - Appearance.sizes.elevationMargin
                 height: parent.height - Appearance.sizes.hyprlandGapsOut * 2
                 color: Appearance.colors.colLayer0

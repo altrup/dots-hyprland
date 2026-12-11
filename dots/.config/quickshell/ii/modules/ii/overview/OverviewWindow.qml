@@ -93,7 +93,7 @@ Item { // Window
     ScreencopyView {
         id: windowPreview
         anchors.fill: parent
-        captureSource: SwipeGesture.overviewVisible && armed ? root.toplevel : null
+        captureSource: SwipePanels.overview.visible && armed ? root.toplevel : null
         live: true
 
         // Hyprland fails the capture of a window while it resizes it, as when the bar shows
@@ -103,7 +103,7 @@ Item { // Window
         property bool hadContent: false
         onHasContentChanged: if (hasContent) hadContent = true
         Timer {
-            running: SwipeGesture.overviewVisible && !windowPreview.hasContent
+            running: SwipePanels.overview.visible && !windowPreview.hasContent
             repeat: true
             interval: 50
             onTriggered: {

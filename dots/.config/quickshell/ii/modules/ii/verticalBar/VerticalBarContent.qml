@@ -214,9 +214,9 @@ Item { // Bar content region
                 colRippleToggled: Appearance.colors.colSecondaryContainerActive
                 toggled: GlobalStates.sidebarRightOpen
                 // The highlight is the sidebar's position, with no fade of its own while the sidebar moves
-                animateColor: SwipeGesture.rightShown % 1 === 0
-                buttonColor: ColorUtils.mix(hovered ? colBackgroundToggledHover : colBackgroundToggled, hovered ? colBackgroundHover : colBackground, SwipeGesture.rightShown)
-                property color colText: ColorUtils.mix(Appearance.m3colors.m3onSecondaryContainer, Appearance.colors.colOnLayer0, SwipeGesture.rightShown)
+                animateColor: SwipePanels.right.shown % 1 === 0
+                buttonColor: ColorUtils.mix(hovered ? colBackgroundToggledHover : colBackgroundToggled, hovered ? colBackgroundHover : colBackground, SwipePanels.right.shown)
+                property color colText: ColorUtils.mix(Appearance.m3colors.m3onSecondaryContainer, Appearance.colors.colOnLayer0, SwipePanels.right.shown)
 
                 Behavior on colText {
                     enabled: rightSidebarButton.animateColor

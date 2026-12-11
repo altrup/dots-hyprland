@@ -27,9 +27,9 @@ hl.gesture({ fingers = 3, direction = "swipe", action = "unset" })
 -- [right sidebar] <- none -> [left sidebar], vertical toggles the overview.
 -- The shell's SwipeGesture service reads these events and moves the panels.
 -- scale converts the gesture's delta to touchpad units, where 300 is a full open or close.
-local function swipe_action(axis, key, scale)
+local function swipe_action(direction, key, scale)
     local function emit(phase, e, delta)
-        hl.dispatch(hl.dsp.event(string.format("shellswipe %s %s %d %d", axis, phase, e.time_ms or 0, delta or 0)))
+        hl.dispatch(hl.dsp.event(string.format("shellswipe %s %s %d %d", direction, phase, e.time_ms or 0, delta or 0)))
     end
     return {
         start = function(e) emit("start", e) end,
@@ -38,8 +38,8 @@ local function swipe_action(axis, key, scale)
         finish = function(e) emit("end", e) end,
     }
 end
-hl.gesture({ fingers = 3, direction = "horizontal", action = swipe_action("h", "x", 1) })
-hl.gesture({ fingers = 3, direction = "vertical", action = swipe_action("v", "y", 1) })
+hl.gesture({ fingers = 3, direction = "horizontal", action = swipe_action("horizontal", "x", 1) })
+hl.gesture({ fingers = 3, direction = "vertical", action = swipe_action("vertical", "y", 1) })
 
 -- Mouse senses
 for i = 1, 2 do
@@ -198,7 +198,7 @@ hl.plugin.hyprgrass.gesture {
 local TOUCH_SWIPE_SCALE = 0.75
 hl.plugin.hyprgrass.gesture {
     pattern = {kind = "edge", origin = "up", direction = "down"},
-    action = swipe_action("v", "y", TOUCH_SWIPE_SCALE),
+    action = swipe_action("vertical", "y", TOUCH_SWIPE_SCALE),
 }
 
 -- swipe from top edge horizontally: switch workspace

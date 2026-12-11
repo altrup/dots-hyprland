@@ -14,7 +14,7 @@ Scope {
     PanelWindow {
         id: panelWindow
         // Always mapped: to map the surface at the start of a swipe delays its first frames
-        mask: SwipeGesture.rightShown > 0 ? null : noInput
+        mask: SwipePanels.right.shown > 0 ? null : noInput
         Region {
             id: noInput
         }
@@ -57,8 +57,8 @@ Scope {
 
         Loader {
             id: sidebarContentLoader
-            visible: SwipeGesture.rightShown > 0
-            active: SwipeGesture.rightShown > 0 || Config?.options.sidebar.keepRightSidebarLoaded
+            visible: SwipePanels.right.shown > 0
+            active: SwipePanels.right.shown > 0 || Config?.options.sidebar.keepRightSidebarLoaded
             anchors {
                 fill: parent
                 margins: Appearance.sizes.hyprlandGapsOut
@@ -69,7 +69,7 @@ Scope {
 
             focus: GlobalStates.sidebarRightOpen
             transform: Translate {
-                x: (1 - SwipeGesture.rightShown) * root.sidebarWidth
+                x: (1 - SwipePanels.right.shown) * root.sidebarWidth
             }
             Keys.onPressed: event => {
                 if (event.key === Qt.Key_Escape) {
