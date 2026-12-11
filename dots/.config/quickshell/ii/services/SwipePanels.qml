@@ -8,6 +8,10 @@ import Quickshell
 // The panels that 3-finger swipes move: horizontal swipes go one notch along
 // [right sidebar] <- none -> [left sidebar], vertical swipes toggle the overview.
 Singleton {
+    // Of the panel that is the most shown
+    readonly property real shown: Math.max(left.shown, right.shown, overview.shown)
+    readonly property bool visible: left.visible || right.visible || overview.visible
+
     readonly property SwipeTrack left: SwipeTrack {
         orientation: Qt.Horizontal
         openDirection: 1

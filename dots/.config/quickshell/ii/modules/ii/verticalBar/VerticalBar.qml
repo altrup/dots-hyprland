@@ -11,6 +11,7 @@ import qs.services
 import qs.modules.common
 import qs.modules.common.widgets
 import qs.modules.common.functions
+import qs.modules.ii.bar as Bar
 
 Scope {
     id: bar
@@ -67,9 +68,16 @@ Scope {
                     }
                 }
                 property bool superShow: false
-                property bool mustShow: (GlobalFocusGrab.enabled || hoverRegion.containsMouse || dock?.reveal || superShow) && (Config?.options.bar.autoHide.enableOnFullscreen || window?.fullscreen !== 2)
+                Bar.BarReveal {
+                    id: reveal
+                    autoHide: barRoot.autoHideEnable
+                    fullscreen: barRoot.window?.fullscreen === 2
+                    held: !!(hoverRegion.containsMouse || dock?.reveal || superShow)
+                }
+                property bool mustShow: reveal.mustShow
                 exclusionMode: ExclusionMode.Ignore
-                exclusiveZone: (barRoot.autoHideEnable && (!mustShow || (window?.fullscreen !== 2 && !Config?.options.bar.autoHide.pushWindows))) ? 0 :
+                // Two states and not a fraction of reveal.shown: each change makes the compositor resize the surfaces that obey the zone
+                exclusiveZone: reveal.shown === 0 || (barRoot.autoHideEnable && window?.fullscreen !== 2 && !Config?.options.bar.autoHide.pushWindows) ? 0 :
                     Appearance.sizes.baseVerticalBarWidth + (Config.options.bar.cornerStyle === 1 ? Appearance.sizes.hyprlandGapsOut : 0)
                 WlrLayershell.namespace: "quickshell:verticalBar"
                 WlrLayershell.layer: WlrLayer.Overlay
@@ -143,7 +151,7 @@ Scope {
                     maskSpreadAtMin: (1 - Appearance.backgroundTransparency) * 1/4
                     maskThresholdMax: 1.0
 
-                    property bool targetShadowEnabled: Config.options.bar.shadow && (!barRoot.autoHideEnable || mustShow)
+                    property bool targetShadowEnabled: Config.options.bar.shadow && reveal.shown > 0
                     Timer {
                         id: shadowDisableTimer
                         interval: Appearance.animation.elementMoveFast.duration
@@ -184,14 +192,8 @@ Scope {
                             bottom: parent.bottom
                             left: parent.left
                             right: undefined
-                            leftMargin: (barRoot.autoHideEnable && !mustShow) ? -Appearance.sizes.verticalBarWidth : 0
+                            leftMargin: -(1 - reveal.shown) * Appearance.sizes.verticalBarWidth
                             rightMargin: 0
-                        }
-                        Behavior on anchors.leftMargin {
-                            animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-                        }
-                        Behavior on anchors.rightMargin {
-                            animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
                         }
 
                         states: State {
@@ -209,7 +211,7 @@ Scope {
                             PropertyChanges {
                                 target: barContent
                                 anchors.topMargin: 0
-                                anchors.rightMargin: (barRoot.autoHideEnable && !mustShow) ? -Appearance.sizes.verticalBarWidth : 0
+                                anchors.rightMargin: -(1 - reveal.shown) * Appearance.sizes.verticalBarWidth
                             }
                         }
                     }
@@ -223,12 +225,8 @@ Scope {
                             left: barContent.right
                             right: undefined
                         }
-                        width: mustShow || !barRoot.autoHideEnable ? Appearance.rounding.screenRounding : 0
+                        width: reveal.shown * Appearance.rounding.screenRounding
                         active: showBarBackground && Config.options.bar.cornerStyle === 0 // Hug
-
-                        Behavior on width {
-                            animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-                        }
 
                         states: State {
                             name: "right"
