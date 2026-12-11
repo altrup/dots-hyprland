@@ -14,6 +14,7 @@ Scope {
     PanelWindow {
         id: panelWindow
         // Always mapped: to map the surface at the start of a swipe delays its first frames
+        screen: SwipePanels.right.screen
         mask: SwipePanels.right.shown > 0 ? null : noInput
         Region {
             id: noInput

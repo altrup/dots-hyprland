@@ -87,6 +87,7 @@ Scope { // Scope
         sourceComponent: PanelWindow { // Window
             id: panelWindow
             // Always mapped: to map the surface at the start of a swipe delays its first frames
+            screen: SwipePanels.left.screen
             readonly property bool shown: SwipePanels.left.shown > 0
 
             property real sidebarWidth: GlobalStates.sidebarLeftExtended ? Appearance.sizes.sidebarWidthExtended : Appearance.sizes.sidebarWidth

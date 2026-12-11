@@ -28,6 +28,7 @@ Scope {
         readonly property HyprlandMonitor monitor: Hyprland.monitorFor(panelWindow.screen)
         property bool monitorIsFocused: (Hyprland.focusedMonitor?.id == monitor?.id)
         // Always mapped: to map the surface at the start of a swipe delays its first two frames
+        screen: SwipePanels.overview.screen
         Connections {
             target: SwipePanels.overview
             function onVisibleChanged() {

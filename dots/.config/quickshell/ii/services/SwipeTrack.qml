@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
+import Quickshell.Hyprland
 
 // One panel that SwipeGesture moves. Declare it where it lives as long as the shell:
 // a swipe must find the track before the panel loads.
@@ -38,6 +40,15 @@ QtObject {
     property real closedAt: 0
 
     PanelSettle on shown {}
+
+    // Screen for the window of the panel: the focused one. It does not change while the panel
+    // is visible, because a window that changes its screen is mapped again.
+    property ShellScreen screen: null
+    Binding on screen {
+        when: !track.visible
+        value: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? null
+        restoreMode: Binding.RestoreNone
+    }
 
     // orientation is still set while the end of a swipe closes the panel
     onOpenChanged: if (!open && SwipeGesture.orientation === 0) closedAt = Date.now()
