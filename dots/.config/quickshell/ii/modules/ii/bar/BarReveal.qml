@@ -17,9 +17,9 @@ QtObject {
     // 0 hidden, 1 shown: the bar comes out with the panel that is the most shown
     readonly property real shown: Math.max(ownShown, fullscreenAllows ? SwipePanels.shown : 0)
 
-    // The focus grab of a visible panel is not a reason here: shown follows the panel itself,
+    // The focus grab is not a reason during a swipe: shown follows the panel itself,
     // so that the bar also follows a swipe that closes the panel
-    readonly property bool ownReason: !autoHide || (((GlobalFocusGrab.enabled && !SwipePanels.visible) || held) && fullscreenAllows)
+    readonly property bool ownReason: !autoHide || (((GlobalFocusGrab.enabled && !SwipeGesture.following) || held) && fullscreenAllows)
     // Shown fraction of the bar without the panels
     property real ownShown: 0
     readonly property NumberAnimation ownShownAnimation: NumberAnimation {
