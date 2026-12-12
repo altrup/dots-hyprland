@@ -48,31 +48,11 @@ Scope {
                     return GlobalStates.docks[screen.name];
                 }
                 
-                Timer {
-                    id: showBarTimer
-                    interval: (Config?.options.bar.autoHide.showWhenPressingSuper.delay ?? 100)
-                    repeat: false
-                    onTriggered: {
-                        barRoot.superShow = true
-                    }
-                }
-                Connections {
-                    target: GlobalStates
-                    function onSuperDownChanged() {
-                        if (!Config?.options.bar.autoHide.showWhenPressingSuper.enable) return;
-                        if (GlobalStates.superDown) showBarTimer.restart();
-                        else {
-                            showBarTimer.stop();
-                            barRoot.superShow = false;
-                        }
-                    }
-                }
-                property bool superShow: false
                 Bar.BarReveal {
                     id: reveal
                     autoHide: barRoot.autoHideEnable
                     fullscreen: barRoot.window?.fullscreen === 2
-                    held: !!(hoverRegion.containsMouse || dock?.reveal || superShow)
+                    held: !!(hoverRegion.containsMouse || dock?.reveal)
                 }
                 property bool mustShow: reveal.mustShow
                 exclusionMode: ExclusionMode.Ignore
