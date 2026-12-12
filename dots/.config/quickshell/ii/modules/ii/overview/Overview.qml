@@ -44,10 +44,20 @@ Scope {
         WlrLayershell.keyboardFocus: GlobalStates.overviewOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
         color: "transparent"
 
+        // The rest geometry and not the items: an item region includes the item's transform,
+        // but does not update when the transform changes
         mask: Region {
-            item: GlobalStates.overviewOpen ? columnLayout : null
+            readonly property bool on: GlobalStates.overviewOpen
+            x: columnLayout.x
+            y: columnLayout.y
+            width: on ? columnLayout.width : 0
+            height: on ? columnLayout.height : 0
             Region {
-                item: GlobalStates.overviewOpen && overviewScope.searchClear === 1 ? overviewLoader : null
+                readonly property bool on: GlobalStates.overviewOpen && overviewScope.searchClear === 1
+                x: overviewLoader.x
+                y: overviewLoader.y
+                width: on ? overviewLoader.width : 0
+                height: on ? overviewLoader.height : 0
             }
         }
 
@@ -73,7 +83,6 @@ Scope {
                 }
             }
         }
-
         Connections {
             target: GlobalFocusGrab
             function onDismissed() {
