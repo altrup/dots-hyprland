@@ -7,23 +7,21 @@ import Quickshell.Hyprland
 
 // Finger-following panel swipes, fed by the "shellswipe" events that shell_swipe in
 // hypr/hyprland/general.lua puts on Hyprland's event socket:
-//   shellswipe start <ms> tracks=<name>,... [distance=<travel>] [toggle=1]
-//   shellswipe update <ms> <hundredths of the delta>
+//   shellswipe start <ms> tracks=<name>,... [toggle=1] [unit=px]
+//   shellswipe update <ms> <millionths of the delta>
 //   shellswipe end <ms>
-// Moves the SwipeTrack objects that the start names.
+// Moves the SwipeTrack objects that the start names. A delta is a fraction of a full open
+// or close, or with unit=px screen pixels, which each track measures against its own size.
 Singleton {
     id: root
 
-    // Touchpad travel (libinput px) for a full open or close. The speeds and distances below
-    // are in this unit: update() converts the travel of a swipe with another distance to it.
-    readonly property real swipeDistance: 300
-    // Release speed (px/s) above which the flick direction decides, whatever the position
-    readonly property real flickSpeed: 400
+    // Release speed (full opens/s) above which the flick direction decides, whatever the position
+    readonly property real flickSpeed: 4 / 3
     // Time (ms) before the release over which the release speed is measured. A finger slows
     // down as it lifts off a touchscreen, so the last few updates alone read as a stop.
     readonly property int velocityWindow: 100
-    // Travel from the start point after which the swipe locks to its direction
-    readonly property real lockDistance: 10
+    // Travel from the start point (share of a full open) after which the swipe locks to its direction
+    readonly property real lockDistance: 1 / 30
     // Settle times (ms) of a keybind toggle
     readonly property int openDuration: 270
     readonly property int closeDuration: 240
@@ -35,8 +33,11 @@ Singleton {
     property var tracks: []
     // Fingers are down on a swipe
     property bool swiping: false
-    // Travel for a full open or close of the swipe in progress, in the units of its deltas
-    property real distance: swipeDistance
+    // The deltas of the swipe in progress are screen pixels, not fractions of a full open
+    property bool pixels: false
+    // Travel for a full open of the longest track of the swipe, in the unit of its deltas.
+    // The travel, speed and lock of the swipe are shares of it.
+    property real reach: 1
     // The swipe in progress toggles its tracks, whichever way the fingers go
     property bool toggle: false
     // The spring moves the panels: from the start of a swipe until they rest after its release
@@ -82,11 +83,18 @@ Singleton {
         return toggle ? 0 : t.openDirection;
     }
 
-    function start(timeMs, names, newDistance, newToggle) {
+    // Travel for a full open of a track, in the unit of the deltas
+    function full(t) {
+        return pixels ? t.size : 1;
+    }
+
+    function start(timeMs, names, newPixels, newToggle) {
         for (const n of names) {
-            if (!tracks.some(t => t.name === n)) console.warn(`[SwipeGesture] No track named "${n}"`);
+            const track = tracks.find(t => t.name === n);
+            if (!track) console.warn(`[SwipeGesture] No track named "${n}"`);
+            else if (newPixels && track.size <= 0) console.warn(`[SwipeGesture] Track "${n}" has no size for a swipe in pixels`);
         }
-        const candidates = tracks.filter(t => names.includes(t.name));
+        const candidates = tracks.filter(t => names.includes(t.name) && (!newPixels || t.size > 0));
         const anyOpen = candidates.some(t => t.open);
         const now = Date.now();
         // A closed track stays out of the swipe while another one of its tracks is open, so one
@@ -111,7 +119,8 @@ Singleton {
         lockSign = 0;
         startTime = timeMs;
         samples = [];
-        distance = newDistance;
+        pixels = newPixels;
+        reach = Math.max(...taking.map(full));
         toggle = newToggle;
         swiping = true;
     }
@@ -119,10 +128,10 @@ Singleton {
     // delta is positive to the right or down
     function update(timeMs, delta) {
         if (!swiping) return;
-        delta *= swipeDistance / distance;
+        delta /= reach;
         // The first update comes with the start and holds travel from before it
         if (timeMs > startTime) samples.push({ t: timeMs, delta });
-        travel = Math.max(-swipeDistance, Math.min(swipeDistance, travel + delta));
+        travel = Math.max(-1, Math.min(1, travel + delta));
         // Travel past lockDistance locks the swipe to its direction and to the
         // tracks which that direction moves. Fingers that go back stop at the start point:
         // they undo the swipe, and do not move another panel.
@@ -137,9 +146,9 @@ Singleton {
             }
         }
         if (lockSign !== 0) travel = lockSign > 0 ? Math.max(0, travel) : Math.min(0, travel);
-        const d = travel / swipeDistance;
         for (const t of tracks) {
             if (!t.active) continue;
+            const d = travel * reach / full(t);
             const along = openDirection(t) === 0 ? (t.opening ? 1 : -1) * Math.abs(d) : openDirection(t) * d;
             t.drag = Math.max(0, Math.min(1, t.start + along));
         }
@@ -177,8 +186,8 @@ Singleton {
                     const [key, value] = word.split("=");
                     opts[key] = value;
                 }
-                root.start(Number(timeMs), (opts.tracks ?? "").split(","), Number(opts.distance) || root.swipeDistance, opts.toggle === "1");
-            } else if (phase === "update") root.update(Number(timeMs), Number(rest[0]) / 100);
+                root.start(Number(timeMs), (opts.tracks ?? "").split(","), opts.unit === "px", opts.toggle === "1");
+            } else if (phase === "update") root.update(Number(timeMs), Number(rest[0]) / 1e6);
             else if (phase === "end") root.end(Number(timeMs));
         }
     }

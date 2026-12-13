@@ -150,22 +150,39 @@ hl.plugin.hyprgrass.gesture {
     action = "workspace",
 }
 
+-- shell_touch_swipe for a hyprgrass gesture, which reports movement as a fraction of the
+-- monitor times gestures:workspace_swipe_distance
+local function touch_swipe(axis, opts)
+    local action = shell_touch_swipe(axis, opts)
+    local side = axis == "x" and "width" or "height"
+    local to_px = 0
+    return {
+        start = function(e)
+            to_px = e.monitor[side] / hl.get_config("gestures:workspace_swipe_distance")
+            action.start(e)
+        end,
+        update = function(e)
+            e.delta[axis] = e.delta[axis] * to_px
+            action.update(e)
+        end,
+        finish = action.finish,
+    }
+end
+
 -- swipe down from top edge: drag the overview open
--- Finger travel (screen px) for a full open or close
-local TOUCH_SWIPE_DISTANCE = 400
 hl.plugin.hyprgrass.gesture {
     pattern = {kind = "edge", origin = "up", direction = "down"},
-    action = shell_swipe("y", { tracks = { "overview" }, distance = TOUCH_SWIPE_DISTANCE }),
+    action = touch_swipe("y", { tracks = { "overview" } }),
 }
 
 -- swipe in from left/right edge with 2 fingers: drag that side's sidebar open or closed
 hl.plugin.hyprgrass.gesture {
     pattern = {kind = "edge", origin = "left", direction = "right", fingers = 2},
-    action = shell_swipe("x", { tracks = { "sidebarLeft" }, toggle = true, distance = TOUCH_SWIPE_DISTANCE }),
+    action = touch_swipe("x", { tracks = { "sidebarLeft" }, toggle = true }),
 }
 hl.plugin.hyprgrass.gesture {
     pattern = {kind = "edge", origin = "right", direction = "left", fingers = 2},
-    action = shell_swipe("x", { tracks = { "sidebarRight" }, toggle = true, distance = TOUCH_SWIPE_DISTANCE }),
+    action = touch_swipe("x", { tracks = { "sidebarRight" }, toggle = true }),
 }
 
 -- swipe from top edge horizontally: switch workspace

@@ -11,6 +11,8 @@ QtObject {
 
     // What a gesture calls the track to move it
     required property string name
+    // Extent of the panel along its movement (px): the travel of a swipe in pixels. 0 for none.
+    property real size: 0
     // Sign of the finger movement that opens the panel: 1 right or down, -1 left or up,
     // 0 for a panel that a swipe toggles, whichever way the fingers go
     property int openDirection: 0
