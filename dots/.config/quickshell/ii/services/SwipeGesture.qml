@@ -172,7 +172,11 @@ Singleton {
             const [tag, phase, timeMs, ...rest] = event.data.split(" ");
             if (tag !== "shellswipe") return;
             if (phase === "start") {
-                const opts = Object.fromEntries(rest.map(word => word.split("=")));
+                const opts = {};
+                for (const word of rest) {
+                    const [key, value] = word.split("=");
+                    opts[key] = value;
+                }
                 root.start(Number(timeMs), (opts.tracks ?? "").split(","), Number(opts.distance) || root.swipeDistance, opts.toggle === "1");
             } else if (phase === "update") root.update(Number(timeMs), Number(rest[0]) / 100);
             else if (phase === "end") root.end(Number(timeMs));
