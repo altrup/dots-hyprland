@@ -118,16 +118,11 @@ hl.plugin.hyprgrass.gesture {
 }
 
 -- swipe left with 3 fingers: maximize
-hl.plugin.hyprgrass.bind {
+hl.plugin.hyprgrass.gesture {
     pattern = {kind = "swipe", fingers = 3, direction = "left"},
-    action = hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }),
+    action = "fullscreen",
+    mode = "maximize",
 }
--- hl.plugin.hyprgrass.gesture {
---     pattern = {kind = "swipe", fingers = 3, direction = "left"},
---     action = "fullscreen",
---     mode = "maximize",
--- }
--- doesn't work rn for some reason
 
 -- swipe up with 3 fingers: float
 hl.plugin.hyprgrass.gesture {
