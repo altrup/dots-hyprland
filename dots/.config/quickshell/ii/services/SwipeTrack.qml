@@ -9,8 +9,8 @@ import Quickshell.Hyprland
 QtObject {
     id: track
 
-    // Qt.Horizontal or Qt.Vertical
-    required property int orientation
+    // What a gesture calls the track to move it
+    required property string name
     // Sign of the finger movement that opens the panel: 1 right or down, -1 left or up,
     // 0 for a panel that a swipe toggles, whichever way the fingers go
     property int openDirection: 0
@@ -25,7 +25,7 @@ QtObject {
     // A swipe shows the panel before it counts as open, and the slide out outlasts it
     readonly property bool visible: open || shown > 0
     // Where the panel goes: the finger position during a swipe, else its open or closed end
-    readonly property real target: SwipeGesture.orientation === orientation && active ? drag : (open ? 1 : 0)
+    readonly property real target: SwipeGesture.swiping && active ? drag : (open ? 1 : 0)
 
     // State of the swipe and of the spring, owned by SwipeGesture
     property bool active: true
@@ -50,8 +50,8 @@ QtObject {
         restoreMode: Binding.RestoreNone
     }
 
-    // orientation is still set while the end of a swipe closes the panel
-    onOpenChanged: if (!open && SwipeGesture.orientation === 0) closedAt = Date.now()
+    // swiping is still set while the end of a swipe closes the panel
+    onOpenChanged: if (!open && !SwipeGesture.swiping) closedAt = Date.now()
 
     Component.onCompleted: SwipeGesture.register(track)
 }

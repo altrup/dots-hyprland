@@ -23,23 +23,10 @@ hl.gesture({ fingers = 4, direction = "down", action = "unset" })
 -- 3-finger swipes drive shell panels instead of moving the window
 hl.gesture({ fingers = 3, direction = "swipe", action = "unset" })
 
--- Finger-following swipes: horizontal drags the sidebars along
--- [right sidebar] <- none -> [left sidebar], vertical toggles the overview.
--- The shell's SwipeGesture service reads these events and moves the panels.
--- scale converts the gesture's delta to touchpad units, where 300 is a full open or close.
-local function swipe_action(direction, key, scale)
-    local function emit(phase, e, delta)
-        hl.dispatch(hl.dsp.event(string.format("shellswipe %s %s %d %d", direction, phase, e.time_ms or 0, delta or 0)))
-    end
-    return {
-        start = function(e) emit("start", e) end,
-        -- Hundredths of a unit as an integer: no decimal separator to depend on the locale
-        update = function(e) emit("update", e, math.floor(e.delta[key] * scale * 100 + 0.5)) end,
-        finish = function(e) emit("end", e) end,
-    }
-end
-hl.gesture({ fingers = 3, direction = "horizontal", action = swipe_action("horizontal", "x", 1) })
-hl.gesture({ fingers = 3, direction = "vertical", action = swipe_action("vertical", "y", 1) })
+-- Horizontal drags the sidebars one notch along [right sidebar] <- none -> [left sidebar],
+-- vertical toggles the overview.
+hl.gesture({ fingers = 3, direction = "horizontal", action = shell_swipe("x", { tracks = { "sidebarLeft", "sidebarRight" } }) })
+hl.gesture({ fingers = 3, direction = "vertical", action = shell_swipe("y", { tracks = { "overview" } }) })
 
 -- Mouse senses
 for i = 1, 2 do
@@ -181,11 +168,11 @@ hl.plugin.hyprgrass.gesture {
 }
 
 -- swipe down from top edge: drag the overview open
--- Touch deltas are screen px: at 0.75, a finger travel of 400 px is a full open.
-local TOUCH_SWIPE_SCALE = 0.75
+-- Finger travel (screen px) for a full open or close
+local TOUCH_SWIPE_DISTANCE = 400
 hl.plugin.hyprgrass.gesture {
     pattern = {kind = "edge", origin = "up", direction = "down"},
-    action = swipe_action("vertical", "y", TOUCH_SWIPE_SCALE),
+    action = shell_swipe("y", { tracks = { "overview" }, distance = TOUCH_SWIPE_DISTANCE }),
 }
 
 -- swipe from top edge horizontally: switch workspace

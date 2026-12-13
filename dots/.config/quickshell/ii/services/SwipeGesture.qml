@@ -5,13 +5,17 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 
-// Finger-following panel swipes, fed by the "shellswipe" events that the 3-finger
-// hl.gesture calls in hypr/custom/general.lua put on Hyprland's event socket.
-// Moves the SwipeTrack objects with the orientation of the swipe.
+// Finger-following panel swipes, fed by the "shellswipe" events that shell_swipe in
+// hypr/hyprland/general.lua puts on Hyprland's event socket:
+//   shellswipe start <ms> tracks=<name>,... [distance=<travel>] [toggle=1]
+//   shellswipe update <ms> <hundredths of the delta>
+//   shellswipe end <ms>
+// Moves the SwipeTrack objects that the start names.
 Singleton {
     id: root
 
-    // Touchpad travel (libinput px) for a full open or close
+    // Touchpad travel (libinput px) for a full open or close. The speeds and distances below
+    // are in this unit: update() converts the travel of a swipe with another distance to it.
     readonly property real swipeDistance: 300
     // Release speed (px/s) above which the flick direction decides, whatever the position
     readonly property real flickSpeed: 400
@@ -29,8 +33,12 @@ Singleton {
     readonly property real followRate: 60
 
     property var tracks: []
-    // Qt.Horizontal or Qt.Vertical for the swipe with fingers down, 0 for none
-    property int orientation: 0
+    // Fingers are down on a swipe
+    property bool swiping: false
+    // Travel for a full open or close of the swipe in progress, in the units of its deltas
+    property real distance: swipeDistance
+    // The swipe in progress toggles its tracks, whichever way the fingers go
+    property bool toggle: false
     // The spring moves the panels: from the start of a swipe until they rest after its release
     property bool following: false
     property real travel: 0
@@ -62,7 +70,7 @@ Singleton {
     }
 
     function step(dt) {
-        let resting = orientation === 0;
+        let resting = !swiping;
         for (const t of tracks) {
             [t.pos, t.vel] = spring(t.pos, t.vel, t.target, dt);
             resting = resting && Math.abs(t.pos - t.target) < 0.001 && Math.abs(t.vel) < 0.01;
@@ -70,11 +78,18 @@ Singleton {
         if (resting) following = false;
     }
 
-    function start(newOrientation, timeMs) {
-        const candidates = tracks.filter(t => t.orientation === newOrientation);
+    function openDirection(t) {
+        return toggle ? 0 : t.openDirection;
+    }
+
+    function start(timeMs, names, newDistance, newToggle) {
+        for (const n of names) {
+            if (!tracks.some(t => t.name === n)) console.warn(`[SwipeGesture] No track named "${n}"`);
+        }
+        const candidates = tracks.filter(t => names.includes(t.name));
         const anyOpen = candidates.some(t => t.open);
         const now = Date.now();
-        // A closed track stays out of the swipe while another one with its orientation is open, so one
+        // A closed track stays out of the swipe while another one of its tracks is open, so one
         // swipe moves one notch. Set from the open state and not from the shown fraction:
         // a panel that is still sliding shut does not block the other one.
         const taking = candidates.filter(t => (t.open || !anyOpen) && now - t.closedAt >= t.ignoreAfterClose);
@@ -96,12 +111,15 @@ Singleton {
         lockSign = 0;
         startTime = timeMs;
         samples = [];
-        orientation = newOrientation;
+        distance = newDistance;
+        toggle = newToggle;
+        swiping = true;
     }
 
     // delta is positive to the right or down
     function update(timeMs, delta) {
-        if (orientation === 0) return;
+        if (!swiping) return;
+        delta *= swipeDistance / distance;
         // The first update comes with the start and holds travel from before it
         if (timeMs > startTime) samples.push({ t: timeMs, delta });
         travel = Math.max(-swipeDistance, Math.min(swipeDistance, travel + delta));
@@ -110,8 +128,8 @@ Singleton {
         // they undo the swipe, and do not move another panel.
         if (lockSign === 0 && Math.abs(travel) > lockDistance) {
             const sign = Math.sign(travel);
-            const moves = t => t.openDirection === 0 || (t.openDirection * sign > 0 ? t.start < 1 : t.start > 0);
-            const taking = tracks.filter(t => t.orientation === orientation && t.active);
+            const moves = t => openDirection(t) === 0 || (openDirection(t) * sign > 0 ? t.start < 1 : t.start > 0);
+            const taking = tracks.filter(t => t.active);
             // No lock in a direction that moves nothing, or the swipe could not go the other way
             if (taking.some(moves)) {
                 lockSign = sign;
@@ -121,40 +139,42 @@ Singleton {
         if (lockSign !== 0) travel = lockSign > 0 ? Math.max(0, travel) : Math.min(0, travel);
         const d = travel / swipeDistance;
         for (const t of tracks) {
-            if (t.orientation !== orientation || !t.active) continue;
-            const along = t.openDirection === 0 ? (t.opening ? 1 : -1) * Math.abs(d) : t.openDirection * d;
+            if (!t.active) continue;
+            const along = openDirection(t) === 0 ? (t.opening ? 1 : -1) * Math.abs(d) : openDirection(t) * d;
             t.drag = Math.max(0, Math.min(1, t.start + along));
         }
     }
 
     function end(timeMs) {
-        if (orientation === 0) return;
+        if (!swiping) return;
         // Fingers that rest before they lift leave the window empty: not a flick
         const elapsed = Math.min(velocityWindow, timeMs - startTime);
         const moved = samples.reduce((sum, s) => s.t > timeMs - velocityWindow ? sum + s.delta : sum, 0);
         const v = elapsed > 0 ? 1000 * moved / elapsed : 0;
         for (const t of tracks) {
-            if (t.orientation !== orientation || !t.active) continue;
+            if (!t.active) continue;
             let opens = t.drag > 0.5;
             if (Math.abs(v) > flickSpeed) {
                 // A flick back to the start point undoes the swipe
                 if (v * lockSign < 0) opens = !t.opening;
-                else if (t.openDirection !== 0) opens = v * t.openDirection > 0;
+                else if (openDirection(t) !== 0) opens = v * openDirection(t) > 0;
                 else if (lockSign !== 0) opens = t.opening;
             }
             t.released(opens);
         }
-        orientation = 0;
+        swiping = false;
     }
 
     Connections {
         target: Hyprland
         function onRawEvent(event) {
             if (event.name !== "custom") return;
-            const [tag, direction, phase, timeMs, delta] = event.data.split(" ");
+            const [tag, phase, timeMs, ...rest] = event.data.split(" ");
             if (tag !== "shellswipe") return;
-            if (phase === "start") root.start({ horizontal: Qt.Horizontal, vertical: Qt.Vertical }[direction], Number(timeMs));
-            else if (phase === "update") root.update(Number(timeMs), Number(delta) / 100);
+            if (phase === "start") {
+                const opts = Object.fromEntries(rest.map(word => word.split("=")));
+                root.start(Number(timeMs), (opts.tracks ?? "").split(","), Number(opts.distance) || root.swipeDistance, opts.toggle === "1");
+            } else if (phase === "update") root.update(Number(timeMs), Number(rest[0]) / 100);
             else if (phase === "end") root.end(Number(timeMs));
         }
     }

@@ -6,6 +6,28 @@ hl.monitor({
     scale = 1
 })
 
+-- Action of a gesture that drags shell panels along with the fingers. It sends the movement
+-- along axis ("x" or "y") to the shell's SwipeGesture service. opts:
+--   tracks: names of the panels to move, as in quickshell's services/SwipePanels.qml
+--   toggle: either direction opens a closed panel and closes an open one. Without it the
+--     direction decides, as each panel declares.
+--   distance: whole number, the travel for a full open or close in the units of the
+--     gesture's delta. Without it the shell uses its touchpad distance.
+function shell_swipe(axis, opts)
+    local start = " tracks=" .. table.concat(opts.tracks, ",")
+    if opts.distance then start = start .. string.format(" distance=%d", opts.distance) end
+    if opts.toggle then start = start .. " toggle=1" end
+    local function emit(phase, e, rest)
+        hl.dispatch(hl.dsp.event(string.format("shellswipe %s %d%s", phase, e.time_ms or 0, rest)))
+    end
+    return {
+        start = function(e) emit("start", e, start) end,
+        -- Hundredths of a unit as an integer: no decimal separator to depend on the locale
+        update = function(e) emit("update", e, string.format(" %d", math.floor(e.delta[axis] * 100 + 0.5))) end,
+        finish = function(e) emit("end", e, "") end,
+    }
+end
+
 hl.gesture({
     fingers = 3,
     direction = "swipe",
