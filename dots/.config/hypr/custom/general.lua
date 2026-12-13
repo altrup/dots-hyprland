@@ -179,14 +179,6 @@ hl.plugin.hyprgrass.gesture {
     pattern = {kind = "edge", origin = "right", direction = "horizontal"},
     action = "workspace",
 }
--- hl.plugin.hyprgrass.bind {
---     pattern = {kind = "edge", origin = "left", direction = "right"},
---     action = hl.dsp.focus({ workspace = "r-1" }),
--- }
--- hl.plugin.hyprgrass.bind {
---     pattern = {kind = "edge", origin = "right", direction = "left"},
---     action = hl.dsp.focus({ workspace = "r+1" }),
--- }
 
 -- swipe down from top edge: drag the overview open
 -- Touch deltas are screen px: at 0.75, a finger travel of 400 px is a full open.
