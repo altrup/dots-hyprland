@@ -11,23 +11,6 @@ hl.config({
     },
 })
 
-hl.gesture({
-    fingers = 4,
-    direction = "vertical",
-    action = "special",
-    workspace_name = "special",
-})
-hl.gesture({ fingers = 4, direction = "up", action = "unset" })
-hl.gesture({ fingers = 4, direction = "down", action = "unset" })
-
--- 3-finger swipes drive shell panels instead of moving the window
-hl.gesture({ fingers = 3, direction = "swipe", action = "unset" })
-
--- Horizontal drags the sidebars one notch along [right sidebar] <- none -> [left sidebar],
--- vertical toggles the overview.
-hl.gesture({ fingers = 3, direction = "horizontal", action = shell_swipe("x", { tracks = { "sidebarLeft", "sidebarRight" } }) })
-hl.gesture({ fingers = 3, direction = "vertical", action = shell_swipe("y", { tracks = { "overview" } }) })
-
 -- Mouse senses
 for i = 1, 2 do
     local mousenames = { "logitech-g305", "input-remapper-logitech-g305-forwarded" }

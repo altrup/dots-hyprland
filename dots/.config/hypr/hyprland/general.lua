@@ -28,10 +28,16 @@ function shell_swipe(axis, opts)
     }
 end
 
+-- Drags the sidebars one notch along [right sidebar] <- none -> [left sidebar]
 hl.gesture({
     fingers = 3,
-    direction = "swipe",
-    action = "move"
+    direction = "horizontal",
+    action = shell_swipe("x", { tracks = { "sidebarLeft", "sidebarRight" } })
+})
+hl.gesture({
+    fingers = 3,
+    direction = "vertical",
+    action = shell_swipe("y", { tracks = { "overview" } })
 })
 hl.gesture({
     fingers = 3,
@@ -45,17 +51,9 @@ hl.gesture({
 })
 hl.gesture({
     fingers = 4,
-    direction = "up",
-    action = function()
-        hl.dispatch(hl.dsp.global("quickshell:overviewWorkspacesToggle"))
-    end
-})
-hl.gesture({
-    fingers = 4,
-    direction = "down",
-    action = function()
-        hl.dispatch(hl.dsp.global("quickshell:overviewWorkspacesToggle"))
-    end
+    direction = "vertical",
+    action = "special",
+    workspace_name = "special"
 })
 
 hl.config({
