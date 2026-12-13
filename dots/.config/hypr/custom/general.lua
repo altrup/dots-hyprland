@@ -175,6 +175,16 @@ hl.plugin.hyprgrass.gesture {
     action = shell_swipe("y", { tracks = { "overview" }, distance = TOUCH_SWIPE_DISTANCE }),
 }
 
+-- swipe in from left/right edge with 2 fingers: drag that side's sidebar open or closed
+hl.plugin.hyprgrass.gesture {
+    pattern = {kind = "edge", origin = "left", direction = "right", fingers = 2},
+    action = shell_swipe("x", { tracks = { "sidebarLeft" }, toggle = true, distance = TOUCH_SWIPE_DISTANCE }),
+}
+hl.plugin.hyprgrass.gesture {
+    pattern = {kind = "edge", origin = "right", direction = "left", fingers = 2},
+    action = shell_swipe("x", { tracks = { "sidebarRight" }, toggle = true, distance = TOUCH_SWIPE_DISTANCE }),
+}
+
 -- swipe from top edge horizontally: switch workspace
 hl.plugin.hyprgrass.gesture {
     pattern = {kind = "edge", origin = "up", direction = "horizontal"},
