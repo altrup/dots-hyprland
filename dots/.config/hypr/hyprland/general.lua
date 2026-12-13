@@ -32,9 +32,10 @@ function shell_swipe(axis, opts)
     return swipe_events(axis, opts, nil, 1 / (opts.distance or 300))
 end
 
--- A panel moves as far as the fingers. The gesture's delta must be in screen pixels.
+-- A panel moves opts.scale times as far as the fingers: 1 without it. The gesture's delta
+-- must be in screen pixels.
 function shell_touch_swipe(axis, opts)
-    return swipe_events(axis, opts, "px", 1)
+    return swipe_events(axis, opts, "px", opts.scale or 1)
 end
 
 -- Drags the sidebars one notch along [right sidebar] <- none -> [left sidebar]
