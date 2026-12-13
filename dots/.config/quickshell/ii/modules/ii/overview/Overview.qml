@@ -27,6 +27,28 @@ Scope {
         property string searchingText: ""
         readonly property HyprlandMonitor monitor: Hyprland.monitorFor(panelWindow.screen)
         property bool monitorIsFocused: (Hyprland.focusedMonitor?.id == monitor?.id)
+
+        // Geometry of the workspace grid. Here and not in OverviewWidget: a swipe in pixels
+        // needs the travel of the grid before the grid loads.
+        readonly property var monitorData: HyprlandData.monitors.find(m => m.id === monitor?.id)
+        readonly property bool rotated: monitorData?.transform % 2 === 1
+        readonly property real workspaceWidth: ((rotated ? monitor?.height : monitor?.width) / monitor?.scale
+            - monitorData?.reserved[0] - monitorData?.reserved[2]) * Config.options.overview.scale
+        readonly property real workspaceHeight: ((rotated ? monitor?.width : monitor?.height) / monitor?.scale
+            - monitorData?.reserved[1] - monitorData?.reserved[3]) * Config.options.overview.scale
+        readonly property real workspaceSpacing: 5
+        readonly property real gridPadding: 10
+        readonly property real gridHeight: Config.options.overview.rows * (workspaceHeight + workspaceSpacing) - workspaceSpacing + gridPadding * 2
+        Binding {
+            target: SwipePanels.overview
+            property: "size"
+            // Travel of the bottom edge of the grid: from behind the search bar, which starts above
+            // the screen, to its place under the bar
+            value: {
+                const travel = columnLayout.y + 2 * searchWidget.collapsedHeight + columnLayout.spacing + panelWindow.gridHeight - searchWidget.barHeight;
+                return travel > 0 ? travel : 0;
+            }
+        }
         // Always mapped: to map the surface at the start of a swipe delays its first two frames
         screen: SwipePanels.overview.screen
         // The compositor closes the surface when its monitor goes away, which hides the window
@@ -125,6 +147,10 @@ Scope {
             ]
             sourceComponent: OverviewWidget {
                 screen: panelWindow.screen
+                workspaceImplicitWidth: panelWindow.workspaceWidth
+                workspaceImplicitHeight: panelWindow.workspaceHeight
+                workspaceSpacing: panelWindow.workspaceSpacing
+                padding: panelWindow.gridPadding
             }
         }
 

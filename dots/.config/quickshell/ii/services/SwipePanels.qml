@@ -28,8 +28,7 @@ Singleton {
     }
     readonly property SwipeTrack overview: SwipeTrack {
         name: "overview"
-        // The grid scales with the screen: this share of its height stands in for the grid's own
-        size: (screen?.height ?? 0) * 0.57
+        // Overview.qml sets the size: the travel of its grid
         open: GlobalStates.overviewOpen
         // A touch outside the open overview dismisses it, and can then become a swipe that must not
         // open the overview again. Shorter than hyprgrass's long_press_delay, the limit for such a swipe:

@@ -28,12 +28,11 @@ Item {
     property real scale: Config.options.overview.scale
     property color activeBorderColor: Appearance.colors.colSecondary
 
-    property real workspaceImplicitWidth: (monitorData?.transform % 2 === 1) ? 
-        ((monitor.height / monitor.scale - monitorData?.reserved[0] - monitorData?.reserved[2]) * root.scale) :
-        ((monitor.width / monitor.scale - monitorData?.reserved[0] - monitorData?.reserved[2]) * root.scale)
-    property real workspaceImplicitHeight: (monitorData?.transform % 2 === 1) ? 
-        ((monitor.width / monitor.scale - monitorData?.reserved[1] - monitorData?.reserved[3]) * root.scale) :
-        ((monitor.height / monitor.scale - monitorData?.reserved[1] - monitorData?.reserved[3]) * root.scale)
+    // The geometry of the grid comes from Overview.qml, which needs it before the grid loads
+    required property real workspaceImplicitWidth
+    required property real workspaceImplicitHeight
+    required property real workspaceSpacing
+    required property real padding
     property real largeWorkspaceRadius: Appearance.rounding.large
     property real smallWorkspaceRadius: Appearance.rounding.verysmall
 
@@ -42,7 +41,6 @@ Item {
     property int workspaceZ: 0
     property int windowZ: 1
     property int windowDraggingZ: 99999
-    property real workspaceSpacing: 5
 
     property int draggingFromWorkspace: -1
     property int draggingTargetWorkspace: -1
@@ -73,7 +71,7 @@ Item {
     }
     Rectangle { // Background
         id: overviewBackground
-        property real padding: 10
+        property real padding: root.padding
         anchors.fill: parent
         anchors.margins: Appearance.sizes.elevationMargin
 
