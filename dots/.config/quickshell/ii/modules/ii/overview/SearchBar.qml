@@ -19,46 +19,73 @@ RowLayout {
         searchInput.forceActiveFocus();
     }
 
-    enum SearchPrefixType { Action, App, Clipboard, Emojis, Math, Symbols, ShellCommand, WebSearch, DefaultSearch }
+    property bool modesOpen: false
+    readonly property list<var> modes: [
+        { prefix: Config.options.search.prefix.app, name: Translation.tr("Apps"), icon: "apps", shape: MaterialShape.Shape.Clover4Leaf },
+        { prefix: Config.options.search.prefix.clipboard, name: Translation.tr("Clipboard"), icon: "content_paste_search", shape: MaterialShape.Shape.Gem },
+        { prefix: Config.options.search.prefix.emojis, name: Translation.tr("Emojis"), icon: "add_reaction", shape: MaterialShape.Shape.Sunny },
+        { prefix: Config.options.search.prefix.symbols, name: Translation.tr("Symbols"), icon: "emoji_symbols", shape: MaterialShape.Shape.Flower },
+        { prefix: Config.options.search.prefix.action, name: Translation.tr("Actions"), icon: "settings_suggest", shape: MaterialShape.Shape.Pill },
+        { prefix: Config.options.search.prefix.math, name: Translation.tr("Math"), icon: "calculate", shape: MaterialShape.Shape.PuffyDiamond },
+        { prefix: Config.options.search.prefix.shellCommand, name: Translation.tr("Commands"), icon: "terminal", shape: MaterialShape.Shape.PixelCircle },
+        { prefix: Config.options.search.prefix.webSearch, name: Translation.tr("Web"), icon: "travel_explore", shape: MaterialShape.Shape.SoftBurst },
+    ]
+    readonly property var activeMode: modes.find(mode => root.searchingText.startsWith(mode.prefix)) ?? null
 
-    property var searchPrefixType: {
-        if (root.searchingText.startsWith(Config.options.search.prefix.action)) return SearchBar.SearchPrefixType.Action;
-        if (root.searchingText.startsWith(Config.options.search.prefix.app)) return SearchBar.SearchPrefixType.App;
-        if (root.searchingText.startsWith(Config.options.search.prefix.clipboard)) return SearchBar.SearchPrefixType.Clipboard;
-        if (root.searchingText.startsWith(Config.options.search.prefix.emojis)) return SearchBar.SearchPrefixType.Emojis;
-        if (root.searchingText.startsWith(Config.options.search.prefix.math)) return SearchBar.SearchPrefixType.Math;
-        if (root.searchingText.startsWith(Config.options.search.prefix.symbols)) return SearchBar.SearchPrefixType.Symbols;
-        if (root.searchingText.startsWith(Config.options.search.prefix.shellCommand)) return SearchBar.SearchPrefixType.ShellCommand;
-        if (root.searchingText.startsWith(Config.options.search.prefix.webSearch)) return SearchBar.SearchPrefixType.WebSearch;
-        return SearchBar.SearchPrefixType.DefaultSearch;
+    function toggleModes() {
+        // The field keeps the text of the last search after the query is cleared
+        searchInput.text = LauncherSearch.query;
+        root.modesOpen = !root.modesOpen;
+        root.forceFocus();
     }
-    
-    MaterialShapeWrappedMaterialSymbol {
-        id: searchIcon
-        Layout.alignment: Qt.AlignVCenter
-        iconSize: Appearance.font.pixelSize.huge
-        shape: switch(root.searchPrefixType) {
-            case SearchBar.SearchPrefixType.Action: return MaterialShape.Shape.Pill;
-            case SearchBar.SearchPrefixType.App: return MaterialShape.Shape.Clover4Leaf;
-            case SearchBar.SearchPrefixType.Clipboard: return MaterialShape.Shape.Gem;
-            case SearchBar.SearchPrefixType.Emojis: return MaterialShape.Shape.Sunny;
-            case SearchBar.SearchPrefixType.Math: return MaterialShape.Shape.PuffyDiamond;
-            case SearchBar.SearchPrefixType.Symbols: return MaterialShape.Shape.Flower;
-            case SearchBar.SearchPrefixType.ShellCommand: return MaterialShape.Shape.PixelCircle;
-            case SearchBar.SearchPrefixType.WebSearch: return MaterialShape.Shape.SoftBurst;
-            default: return MaterialShape.Shape.Cookie7Sided;
+
+    function selectMode(mode) {
+        LauncherSearch.ensurePrefix(mode.prefix === root.activeMode?.prefix ? "" : mode.prefix);
+        searchInput.text = LauncherSearch.query;
+        root.modesOpen = false;
+        root.forceFocus();
+    }
+
+    onSearchingTextChanged: root.modesOpen = false
+
+    ToolbarButton {
+        id: modeButton
+        implicitWidth: height
+        Layout.topMargin: 4
+        Layout.bottomMargin: 4
+        topInset: 3
+        bottomInset: 3
+        leftInset: 3
+        rightInset: 3
+        toggled: root.modesOpen
+        rippleEnabled: false
+        onClicked: root.toggleModes()
+
+        StyledToolTip {
+            text: Translation.tr("Search modes")
         }
-        text: switch (root.searchPrefixType) {
-            case SearchBar.SearchPrefixType.Action: return "settings_suggest";
-            case SearchBar.SearchPrefixType.App: return "apps";
-            case SearchBar.SearchPrefixType.Clipboard: return "content_paste_search";
-            case SearchBar.SearchPrefixType.Emojis: return "add_reaction";
-            case SearchBar.SearchPrefixType.Math: return "calculate";
-            case SearchBar.SearchPrefixType.Symbols: return "emoji_symbols";
-            case SearchBar.SearchPrefixType.ShellCommand: return "terminal";
-            case SearchBar.SearchPrefixType.WebSearch: return "travel_explore";
-            case SearchBar.SearchPrefixType.DefaultSearch: return "search";
-            default: return "search";
+
+        contentItem: MaterialSymbol {
+            anchors.centerIn: parent
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            iconSize: Appearance.font.pixelSize.huge
+            text: root.activeMode?.icon ?? "search"
+            color: modeButton.toggled ? Appearance.colors.colOnPrimary : Appearance.colors.colOnSecondaryContainer
+        }
+
+        background: MaterialShape {
+            shape: root.activeMode?.shape ?? MaterialShape.Shape.Cookie7Sided
+            color: {
+                if (modeButton.toggled) {
+                    return modeButton.down ? Appearance.colors.colPrimaryActive : modeButton.hovered ? Appearance.colors.colPrimaryHover : Appearance.colors.colPrimary
+                } else {
+                    return modeButton.down ? Appearance.colors.colSecondaryContainerActive : modeButton.hovered ? Appearance.colors.colSecondaryContainerHover : Appearance.colors.colSecondaryContainer
+                }
+            }
+            Behavior on color {
+                animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
+            }
         }
     }
     ToolbarTextField { // Search box
@@ -69,7 +96,7 @@ RowLayout {
         focus: GlobalStates.overviewOpen
         font.pixelSize: Appearance.font.pixelSize.small
         placeholderText: Translation.tr("Search, calculate or run")
-        implicitWidth: root.searchingText == "" ? Appearance.sizes.searchWidthCollapsed : Appearance.sizes.searchWidth
+        implicitWidth: root.searchingText == "" && !root.modesOpen ? Appearance.sizes.searchWidthCollapsed : Appearance.sizes.searchWidth
 
         Behavior on implicitWidth {
             id: searchWidthBehavior
@@ -84,6 +111,10 @@ RowLayout {
         onTextChanged: LauncherSearch.query = text
 
         onAccepted: {
+            if (root.modesOpen) {
+                root.modesOpen = false;
+                return;
+            }
             if (appResults.count > 0) {
                 // Get the first visible delegate and trigger its click
                 let firstItem = appResults.itemAtIndex(0);

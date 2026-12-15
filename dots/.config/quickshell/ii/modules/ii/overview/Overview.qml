@@ -14,8 +14,8 @@ import Quickshell.Hyprland
 Scope {
     id: overviewScope
     property bool dontAutoCancelSearch: false
-    // The workspace grid hides behind the search bar while there is a query
-    property real searchClear: LauncherSearch.query === "" ? 1 : 0
+    // The workspace grid hides behind the search bar while there is a query or the list of modes is open
+    property real searchClear: LauncherSearch.query === "" && !searchWidget.modesOpen ? 1 : 0
     readonly property real gridShown: SwipePanels.overview.shown * searchClear
     PanelSettle on searchClear {
         // A query set before the overview opens must not show the grid on its way out

@@ -40,6 +40,8 @@ RippleButton {
     property int buttonHorizontalPadding: 10
     property int buttonVerticalPadding: 6
     property bool keyboardDown: false
+    property bool closesOverview: true
+    property bool alwaysShowActionName: false
     readonly property bool selected: (root.hovered || root.focus)
 
     implicitHeight: rowLayout.implicitHeight + root.buttonVerticalPadding * 2
@@ -104,7 +106,7 @@ RippleButton {
     }
 
     onClicked: {
-        GlobalStates.overviewOpen = false
+        if (root.closesOverview) GlobalStates.overviewOpen = false
         root.itemExecute()
     }
     Keys.onPressed: (event) => {
@@ -246,15 +248,16 @@ RippleButton {
         // Action text
         StyledText {
             Layout.fillWidth: false
-            visible: root.selected
+            visible: root.selected || root.alwaysShowActionName
             id: clickAction
             font.pixelSize: Appearance.font.pixelSize.normal
-            color: Appearance.colors.colOnPrimaryContainer
+            color: root.colForeground
             horizontalAlignment: Text.AlignRight
             text: root.itemClickActionName
         }
 
         RowLayout {
+            Layout.fillWidth: false
             Layout.alignment: Qt.AlignTop
             Layout.topMargin: root.buttonVerticalPadding
             Layout.bottomMargin: -root.buttonVerticalPadding // Why is this necessary? Good question.

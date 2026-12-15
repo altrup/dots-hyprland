@@ -9,6 +9,7 @@ import Quickshell
 import qs
 import qs.services
 import qs.modules.common
+import qs.modules.common.models
 import qs.modules.common.widgets
 import qs.modules.common.functions
 
@@ -25,6 +26,7 @@ Item { // Wrapper
     // Sizes without results: the bar's background, and this whole widget
     readonly property real barHeight: searchBar.height + searchBar.verticalPadding * 2
     readonly property real collapsedHeight: barHeight + searchBar.verticalPadding * 2 + Appearance.sizes.elevationMargin * 2
+    readonly property alias modesOpen: searchBar.modesOpen
     implicitWidth: searchWidgetContent.implicitWidth + Appearance.sizes.elevationMargin * 2
     implicitHeight: searchWidgetContent.implicitHeight + searchBar.verticalPadding * 2 + Appearance.sizes.elevationMargin * 2
 
@@ -41,12 +43,14 @@ Item { // Wrapper
     }
 
     function cancelSearch() {
+        searchBar.modesOpen = false;
         searchBar.searchInput.selectAll();
         LauncherSearch.query = "";
         searchBar.animateWidth = true;
     }
 
     function setSearchingText(text) {
+        searchBar.modesOpen = false;
         searchBar.searchInput.text = text;
         LauncherSearch.query = text;
     }
@@ -119,7 +123,7 @@ Item { // Wrapper
 
         Behavior on implicitHeight {
             id: searchHeightBehavior
-            enabled: GlobalStates.overviewOpen && root.showResults
+            enabled: GlobalStates.overviewOpen && (root.showResults || root.modesOpen)
             animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
         }
 
@@ -149,6 +153,7 @@ Item { // Wrapper
                 Layout.rightMargin: 4
                 Layout.topMargin: verticalPadding
                 Layout.bottomMargin: verticalPadding
+                KeyNavigation.down: root.modesOpen ? modeList : appResults
                 Synchronizer on searchingText {
                     property alias source: root.searchingText
                 }
@@ -156,15 +161,57 @@ Item { // Wrapper
 
             Rectangle {
                 // Separator
-                visible: root.showResults
+                visible: root.showResults || root.modesOpen
                 Layout.fillWidth: true
                 height: 1
                 color: Appearance.colors.colOutlineVariant
             }
 
+            Loader { // Search modes
+                id: modeList
+                active: root.modesOpen
+                visible: active
+                Layout.fillWidth: true
+                KeyNavigation.up: searchBar.searchInput
+
+                sourceComponent: ListView {
+                    focus: true
+                    implicitHeight: Math.min(600, contentHeight + topMargin + bottomMargin)
+                    clip: true
+                    topMargin: 10
+                    bottomMargin: 10
+                    spacing: 2
+                    highlightMoveDuration: 100
+                    currentIndex: -1
+
+                    onActiveFocusChanged: currentIndex = activeFocus ? 0 : -1
+
+                    model: searchBar.modes
+                    delegate: SearchItem {
+                        id: modeItem
+                        required property var modelData
+                        anchors.left: parent?.left
+                        anchors.right: parent?.right
+                        closesOverview: false
+                        alwaysShowActionName: true
+                        toggled: modelData.prefix === searchBar.activeMode?.prefix
+                        colBackgroundToggled: selected ? Appearance.colors.colPrimaryContainer : Appearance.colors.colSecondaryContainer
+                        colBackgroundToggledHover: Appearance.colors.colPrimaryContainer
+                        colRippleToggled: Appearance.colors.colPrimaryContainerActive
+                        entry: LauncherSearchResult {
+                            name: modeItem.modelData.name
+                            iconName: modeItem.modelData.icon
+                            iconType: LauncherSearchResult.IconType.Material
+                            verb: modeItem.modelData.prefix
+                            execute: () => searchBar.selectMode(modeItem.modelData)
+                        }
+                    }
+                }
+            }
+
             ListView { // App results
                 id: appResults
-                visible: root.showResults
+                visible: root.showResults && !root.modesOpen
                 Layout.fillWidth: true
                 implicitHeight: Math.min(600, appResults.contentHeight + topMargin + bottomMargin)
                 clip: true
