@@ -11,7 +11,7 @@ Singleton {
 
     required property string path
     property string lineBeforeData: "" // When set, only the lines after this one are used
-    property list<var> list
+    property var list: [] // Not list<var>, which is very slow to iterate when long
     readonly property var preparedEntries: list.map(a => ({
         name: Fuzzy.prepare(`${a}`),
         entry: a
