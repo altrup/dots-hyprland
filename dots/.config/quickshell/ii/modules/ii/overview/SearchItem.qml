@@ -138,6 +138,7 @@ RippleButton {
         Loader {
             id: iconLoader
             active: true
+            Layout.minimumWidth: root.iconType === LauncherSearchResult.IconType.Text ? 30 : 0
             sourceComponent: switch(root.iconType) {
                 case LauncherSearchResult.IconType.Material:
                     return materialSymbolComponent
@@ -175,6 +176,7 @@ RippleButton {
             StyledText {
                 text: root.bigText
                 font.pixelSize: Appearance.font.pixelSize.larger
+                horizontalAlignment: Text.AlignHCenter
                 color: root.colForeground
             }
         }
