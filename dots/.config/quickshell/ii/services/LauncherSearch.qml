@@ -164,7 +164,7 @@ Singleton {
         }
     }
 
-    property list<var> results: {
+    property var results: { // Not list<var>, which is very slow to iterate when long
         // Search results are handled here
         ////////////////// Skip? //////////////////
         if (root.query == "")

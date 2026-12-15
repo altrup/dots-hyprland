@@ -14,7 +14,7 @@ Singleton {
     id: root
     property string emojiScriptPath: `${Directories.config}/hypr/hyprland/scripts/fuzzel-emoji.sh`
 	property string lineBeforeData: "### DATA ###"
-    property list<var> list
+    property var list: [] // Not list<var>, which is very slow to iterate when long
     readonly property var preparedEntries: list.map(a => ({
         name: Fuzzy.prepare(`${a}`),
         entry: a
