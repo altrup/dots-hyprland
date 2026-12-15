@@ -1,0 +1,1322 @@
+π pi greek letter constant
+∞ infty infinity inf
+± pm plus minus
+× times multiply multiplication cross product
+÷ div divide division
+≠ neq not equal ne equals !=
+≤ leq less than or equal le <=
+≥ geq greater than or equal ge >=
+≈ approx approximately almost equal
+√ sqrt square root radical
+∑ sum summation series
+∫ int integral calculus
+∂ partial derivative calculus
+∇ nabla del gradient calculus
+⋅ cdot dot product multiply
+° degree degrees angle temperature
+− minus subtract negative
+∓ mp minus plus
+∗ ast asterisk star
+⋆ staroperator small star operator
+∘ circ compose composition ring
+∙ bulletoperator bullet operator
+⁄ fraction slash
+∛ cbrt cube root radical
+∜ fourthroot fourth root radical
+∏ prod product series
+∐ coprod coproduct
+∬ iint double integral calculus
+∭ iiint triple integral calculus
+∮ oint contour closed line integral calculus
+∯ oiint surface closed integral calculus
+∰ oiiint volume closed integral calculus
+∱ intclockwise clockwise integral calculus
+∲ varointclockwise clockwise contour integral calculus
+∳ ointctrclockwise counterclockwise contour integral calculus
+′ prime derivative minutes feet
+″ dprime double prime second derivative seconds inches
+‴ tprime triple prime third derivative
+∝ propto proportional to
+∼ sim similar tilde distributed
+≃ simeq similar homotopy asymptotically equal
+≅ cong congruent isomorphic
+≡ equiv equivalent identical modulo
+≢ nequiv not equivalent
+≉ napprox not approximately
+≁ nsim not similar
+≄ nsimeq not similar or equal
+≇ ncong not congruent
+≔ coloneqq defined as assign
+≕ eqqcolon reverse defined as definition
+≝ eqdef defined as definition
+≜ triangleq delta defined as equal definition
+≟ questioneq questioned equal
+≍ asymp asymptotic equivalent
+≐ doteq dotted approaches limit equal
+≪ ll much less than
+≫ gg much greater than
+≮ nless not less than
+≯ ngtr not greater than
+≰ nleq not leq
+≱ ngeq not geq
+≲ lesssim approximately less or similar
+≳ gtrsim approximately greater or similar
+≶ lessgtr less-than or greater-than
+≷ gtrless greater-than or less-than
+⩽ leqslant slanted less than or equal
+⩾ geqslant slanted greater than or equal
+≺ prec precedes
+≻ succ succeeds
+⊀ nprec not precedes
+⊁ nsucc not succeeds
+⪯ preceq precedes or equal
+⪰ succeq succeeds or equal positive semidefinite
+∣ mid divides such that absolute value bar
+∤ nmid not divides
+∶ ratio proportion colon
+∈ in element of member belongs set
+∉ notin not element of set
+∋ ni contains owns set
+∌ notni does not contain set
+⊂ subset proper set
+⊃ supset superset proper set
+⊆ subseteq subset or equal set
+⊇ supseteq superset or equal set
+⊄ nsubset not subset set
+⊈ nsubseteq not subset or equal set
+⊊ subsetneq strict subset set
+⊅ nsupset not superset set
+⊉ nsupseteq not superset or equal set
+⊋ supsetneq strict superset set
+∪ cup union set
+∩ cap intersection set
+∖ setminus difference set backslash
+∅ emptyset empty null set
+⋃ bigcup big union set
+⋂ bigcap big intersection set
+⊔ sqcup disjoint union join
+⊓ sqcap meet
+⊎ uplus multiset disjoint union
+∁ complement set
+⊏ sqsubset square subset
+⊐ sqsupset square superset
+⊑ sqsubseteq square subset or equal
+⊒ sqsupseteq square superset or equal
+ℝ R real reals numbers blackboard
+ℂ C complex numbers blackboard
+ℤ Z integers blackboard
+ℕ N naturals natural numbers blackboard
+ℚ Q rationals rational numbers blackboard
+ℙ P primes probability blackboard
+𝔽 F field finite blackboard
+𝔼 E expectation expected value blackboard
+𝟙 1 indicator one blackboard
+𝟘 bb0 blackboard digit zero
+𝟚 bb2 blackboard digit two
+𝟛 bb3 blackboard digit three
+𝟜 bb4 blackboard digit four
+𝟝 bb5 blackboard digit five
+𝟞 bb6 blackboard digit six
+𝟟 bb7 blackboard digit seven
+𝟠 bb8 blackboard digit eight
+𝟡 bb9 blackboard digit nine
+ℍ quaternions H upper half plane blackboard
+𝔸 affine A adele blackboard
+𝕊 sphere S blackboard
+𝕋 torus T blackboard
+𝕂 field K blackboard
+𝔻 disk D blackboard
+𝔹 bbB B blackboard boolean
+𝔾 bbG G blackboard
+𝕀 bbI I blackboard irrationals
+𝕁 bbJ J blackboard
+𝕃 bbL L blackboard
+𝕄 bbM M blackboard
+𝕆 bbO O blackboard octonions
+𝕌 bbU U blackboard
+𝕍 bbV V blackboard
+𝕎 bbW W blackboard
+𝕏 bbX X blackboard
+𝕐 bbY Y blackboard
+𝕒 bba blackboard small a
+𝕓 bbb blackboard small b
+𝕔 bbc blackboard small c
+𝕕 bbd blackboard small d
+𝕖 bbe blackboard small e
+𝕗 bbf blackboard small f
+𝕘 bbg blackboard small g
+𝕙 bbh blackboard small h
+𝕚 bbi blackboard small i
+𝕛 bbj blackboard small j
+𝕜 bbk blackboard small k
+𝕝 bbl blackboard small l
+𝕞 bbm blackboard small m
+𝕟 bbn blackboard small n
+𝕠 bbo blackboard small o
+𝕡 bbp blackboard small p
+𝕢 bbq blackboard small q
+𝕣 bbr blackboard small r
+𝕤 bbs blackboard small s
+𝕥 bbt blackboard small t
+𝕦 bbu blackboard small u
+𝕧 bbv blackboard small v
+𝕨 bbw blackboard small w
+𝕩 bbx blackboard small x
+𝕪 bby blackboard small y
+𝕫 bbz blackboard small z
+ℵ aleph cardinality infinite
+ℶ beth cardinality infinite
+ℷ gimel cardinality infinite
+∀ forall for all logic
+∃ exists there logic
+∄ nexists not exists logic
+¬ not neg negation logic
+∧ wedge land and logic
+∨ vee lor or logic
+⋀ bigwedge big conjunction and logic
+⋁ bigvee big disjunction or logic
+⊻ veebar exclusive or xor logic
+⊼ barwedge nand logic
+⊽ barvee nor logic
+⊤ top true tautology logic
+⊥ bot bottom perpendicular perp false contradiction logic
+⊢ vdash proves turnstile entails logic
+⊣ dashv turnstile left adjoint
+⊨ models entails satisfies logic
+⊩ Vdash forces logic
+⊬ nvdash unprovable does not prove logic
+⊭ nvDash does not entail logic
+⊮ nVdash does not force logic
+⊯ nVDash negated double turnstile logic
+⊪ Vvdash triple vertical bar turnstile logic
+⊫ VDash double vertical bar double turnstile logic
+∴ therefore logic
+∵ because since logic
+∎ qed blacksquare end proof
+⫫ indep independent independence probability
+⊕ oplus xor direct sum circled plus
+⊖ ominus circled minus
+⊗ otimes tensor product circled times
+⊘ oslash circled slash
+⊙ odot hadamard product circled dot
+⨁ bigoplus big direct sum
+⨂ bigotimes big tensor product
+⨀ bigodot big circled dot
+⨄ biguplus big multiset disjoint union
+⨆ bigsqcup big disjoint union join
+⨅ bigsqcap big square meet
+⊚ circledcirc circled ring
+⊛ circledast circled asterisk convolution
+⊜ circledequals circled equals
+⊝ circleddash circled dash
+⊞ boxplus squared plus
+⊟ boxminus squared minus
+⊠ boxtimes squared times
+⊡ boxdot squared dot
+⋈ bowtie natural join database
+⨝ innerjoin inner join database
+⟕ leftouterjoin outer join database
+⟖ rightouterjoin outer join database
+⟗ fullouterjoin outer join database
+⋉ ltimes semidirect left product
+⋊ rtimes semidirect right product
+≀ wr wreath product
+⋄ smalldiamond diamond operator
+⊲ vartriangleleft normal subgroup
+⊳ vartriangleright contains normal subgroup
+⊴ trianglelefteq normal subgroup or equal
+⊵ trianglerighteq contains normal subgroup or equal
+⋪ ntriangleleft not normal subgroup
+⋫ ntriangleright does not contain normal subgroup
+⋬ ntrianglelefteq not normal subgroup or equal
+⋭ ntrianglerighteq does not contain normal subgroup or equal
+⊸ multimap lollipop linear implication
+∸ monus dot minus truncated subtraction
+∿ sinewave sine wave
+∠ angle geometry
+∡ measuredangle measured angle geometry
+∟ rightangle perpendicular right angle geometry
+∥ parallel geometry norm
+⟂ perp perpendicular orthogonal geometry
+∦ nparallel not parallel geometry
+⌀ diameter circle
+‖ Vert norm double bar
+⌈ lceil ceiling ceil left bracket
+⌉ rceil ceiling ceil right bracket
+⌊ lfloor floor left bracket
+⌋ rfloor floor right bracket
+⟨ langle angle left bracket bra
+⟩ rangle angle right bracket ket
+⟦ llbracket double square bracket semantics
+⟧ rrbracket double square bracket semantics
+⟪ llangle double angle bracket
+⟫ rrangle double angle bracket
+⌜ ulcorner upper corner quote
+⌝ urcorner upper corner quote
+⌞ llcorner lower corner
+⌟ lrcorner lower corner
+⋯ cdots centered dots ellipsis
+⋮ vdots vertical dots ellipsis
+⋱ ddots diagonal dots ellipsis
+⋰ iddots inverse diagonal dots ellipsis
+ℏ hbar reduced planck constant physics
+ℓ ell script l length
+ℜ Re part real fraktur R
+ℑ Im imaginary part fraktur I
+℘ wp weierstrass p
+ℒ L script laplace lagrangian
+ℱ Fourier script F transform
+ℋ H script hamiltonian hilbert
+𝒪 O script big o order
+𝒜 calA script calligraphic A
+ℬ calB script calligraphic B
+𝒞 calC script calligraphic C
+𝒟 calD script calligraphic D
+ℰ calE script calligraphic E
+𝒢 calG script calligraphic G
+ℐ calI script calligraphic I
+𝒥 calJ script calligraphic J
+𝒦 calK script calligraphic K
+ℳ calM script calligraphic M
+𝒩 calN script calligraphic N
+𝒫 calP script calligraphic P
+𝒬 calQ script calligraphic Q
+ℛ calR script calligraphic R
+𝒮 calS script calligraphic S
+𝒯 calT script calligraphic T
+𝒰 calU script calligraphic U
+𝒱 calV script calligraphic V
+𝒲 calW script calligraphic W
+𝒳 calX script calligraphic X
+𝒴 calY script calligraphic Y
+𝒵 calZ script calligraphic Z
+𝒶 cala script calligraphic small a
+𝒷 calb script calligraphic small b
+𝒸 calc script calligraphic small c
+𝒹 cald script calligraphic small d
+ℯ cale script calligraphic small e
+𝒻 calf script calligraphic small f
+ℊ calg script calligraphic small g
+𝒽 calh script calligraphic small h
+𝒾 cali script calligraphic small i
+𝒿 calj script calligraphic small j
+𝓀 calk script calligraphic small k
+𝓁 call script calligraphic small l
+𝓂 calm script calligraphic small m
+𝓃 caln script calligraphic small n
+ℴ calo script calligraphic small o
+𝓅 calp script calligraphic small p
+𝓆 calq script calligraphic small q
+𝓇 calr script calligraphic small r
+𝓈 cals script calligraphic small s
+𝓉 calt script calligraphic small t
+𝓊 calu script calligraphic small u
+𝓋 calv script calligraphic small v
+𝓌 calw script calligraphic small w
+𝓍 calx script calligraphic small x
+𝓎 caly script calligraphic small y
+𝓏 calz script calligraphic small z
+𝔄 frakA fraktur A gothic capital
+𝔅 frakB fraktur B gothic capital
+ℭ frakC fraktur C gothic capital
+𝔇 frakD fraktur D gothic capital
+𝔈 frakE fraktur E gothic capital
+𝔉 frakF fraktur F gothic capital
+𝔊 frakG fraktur G gothic capital
+ℌ frakH fraktur H gothic capital
+𝔍 frakJ fraktur J gothic capital
+𝔎 frakK fraktur K gothic capital
+𝔏 frakL fraktur L gothic capital
+𝔐 frakM fraktur M gothic capital
+𝔑 frakN fraktur N gothic capital
+𝔒 frakO fraktur O gothic capital
+𝔓 frakP fraktur P gothic capital
+𝔔 frakQ fraktur Q gothic capital
+𝔖 frakS fraktur S gothic capital
+𝔗 frakT fraktur T gothic capital
+𝔘 frakU fraktur U gothic capital
+𝔙 frakV fraktur V gothic capital
+𝔚 frakW fraktur W gothic capital
+𝔛 frakX fraktur X gothic capital
+𝔜 frakY fraktur Y gothic capital
+ℨ frakZ fraktur Z gothic capital
+𝔞 fraka fraktur a gothic
+𝔟 frakb fraktur b gothic
+𝔠 frakc fraktur c gothic
+𝔡 frakd fraktur d gothic
+𝔢 frake fraktur e gothic
+𝔣 frakf fraktur f gothic
+𝔤 frakg fraktur g gothic lie algebra
+𝔥 frakh fraktur h gothic
+𝔦 fraki fraktur i gothic
+𝔧 frakj fraktur j gothic
+𝔨 frakk fraktur k gothic
+𝔩 frakl fraktur l gothic
+𝔪 frakm fraktur m gothic
+𝔫 frakn fraktur n gothic
+𝔬 frako fraktur o gothic
+𝔭 frakp fraktur p gothic prime ideal
+𝔮 frakq fraktur q gothic
+𝔯 frakr fraktur r gothic
+𝔰 fraks fraktur s gothic
+𝔱 frakt fraktur t gothic
+𝔲 fraku fraktur u gothic
+𝔳 frakv fraktur v gothic
+𝔴 frakw fraktur w gothic
+𝔵 frakx fraktur x gothic
+𝔶 fraky fraktur y gothic
+𝔷 frakz fraktur z gothic
+ı imath dotless i turkish
+ȷ jmath dotless j
+℃ celsius temperature degree c
+℉ fahrenheit temperature degree f
+Å angstrom unit physics Aring A ring
+℧ mho siemens conductance physics
+‰ permille per thousand
+‱ permyriad per ten thousand basis point
+α alpha greek letter
+β beta greek letter phonetic ipa voiced bilabial fricative
+γ gamma greek letter
+δ delta greek letter
+ε epsilon varepsilon greek letter
+ζ zeta greek letter
+η eta greek letter
+θ theta greek letter angle phonetic ipa voiceless dental fricative
+ι iota greek letter
+κ kappa greek letter
+λ lambda greek letter
+μ mu micro greek letter
+ν nu greek letter
+ξ xi greek letter
+ο omicron greek letter
+ρ rho greek letter
+σ sigma greek letter
+ς varsigma final sigma greek letter
+τ tau greek letter
+υ upsilon greek letter
+φ phi varphi golden ratio greek letter
+χ chi greek letter phonetic ipa voiceless uvular fricative
+ψ psi greek letter
+ω omega greek letter
+Α Alpha greek capital letter
+Β Beta greek capital letter
+Γ Gamma greek capital letter
+Δ Delta greek capital letter change difference laplacian
+Ε Epsilon greek capital letter
+Ζ Zeta greek capital letter
+Η Eta greek capital letter
+Θ Theta greek capital letter
+Ι Iota greek capital letter
+Κ Kappa greek capital letter
+Λ Lambda greek capital letter
+Μ Mu greek capital letter
+Ν Nu greek capital letter
+Ξ Xi greek capital letter
+Ο Omicron greek capital letter
+Π Pi greek capital letter
+Ρ Rho greek capital letter
+Σ Sigma greek capital letter
+Τ Tau greek capital letter
+Υ Upsilon greek capital letter
+Φ Phi greek capital letter
+Χ Chi greek capital letter
+Ψ Psi greek capital letter
+Ω Omega ohm greek capital letter
+ϵ straightepsilon lunate epsilon greek variant
+ϕ straightphi phi greek variant
+ϑ vartheta theta greek variant
+ϖ varpi pi greek variant
+ϱ varrho rho greek variant
+ϰ varkappa kappa greek variant
+ϝ digamma greek variant wau
+→ to right arrow rightarrow limit lim ->
+← leftarrow left arrow gets <-
+↑ uparrow up north arrow
+↓ downarrow down south arrow
+↔ leftrightarrow bidirectional left right arrow
+↕ updownarrow up down arrow
+⇒ implies Rightarrow double right arrow logic =>
+⇐ impliedby Leftarrow double left arrow logic
+⇔ iff Leftrightarrow if and only if double arrow logic
+⇑ Uparrow double up arrow
+⇓ Downarrow double down arrow
+⇕ Updownarrow double vertical arrow
+↗ nearrow north east arrow
+↘ searrow south east arrow
+↙ swarrow south west arrow
+↖ nwarrow north west arrow
+↦ mapsto maps to arrow function
+↤ mapsfrom maps from arrow
+↪ hookrightarrow injection inclusion arrow
+↩ hookleftarrow undo back arrow
+↠ twoheadrightarrow surjection onto arrow
+↞ twoheadleftarrow reversed surjection arrow
+↣ rightarrowtail injection monomorphism arrow
+↢ leftarrowtail reversed injection arrow
+⟶ longrightarrow long right pointing arrow
+⟵ longleftarrow long left pointing arrow
+⟷ longleftrightarrow long bidirectional arrow
+⟹ Longrightarrow long double right arrow
+⟸ Longleftarrow long double left arrow
+⟺ Longleftrightarrow long double arrow
+⟼ longmapsto long maps to arrow
+⟻ longmapsfrom long maps from arrow
+↻ clockwise redo refresh reload arrow
+↺ counterclockwise undo reset arrow
+⤴ curvedup curved up arrow
+⤵ curveddown curved down arrow
+⟳ cwgapped clockwise gapped circle arrow reload refresh
+⟲ ccwgapped counterclockwise gapped circle arrow undo
+⇄ rightleftarrows swap exchange arrows
+⇆ leftrightarrows swap exchange arrows
+⇅ updownarrows sort swap arrows
+⇵ downuparrows sort swap arrows
+⇉ rightrightarrows double parallel arrows
+⇈ upuparrows double parallel arrows
+⇇ leftleftarrows double parallel arrows
+⇊ downdownarrows double parallel arrows
+⇌ rightleftharpoons equilibrium reversible chemistry
+⇋ leftrightharpoons equilibrium reversible chemistry
+⇀ rightharpoonup harpoon vector arrow
+⇁ rightharpoondown harpoon arrow
+↼ leftharpoonup harpoon arrow
+↽ leftharpoondown harpoon arrow
+↿ upharpoonleft vertical harpoon arrow
+↾ upharpoonright vertical harpoon arrow
+⇃ downharpoonleft vertical harpoon arrow
+⇂ downharpoonright vertical harpoon arrow
+↛ nrightarrow crossed not right arrow
+↮ nleftrightarrow crossed bidirectional arrow not
+↚ nleftarrow crossed not left arrow
+⇏ nRightarrow does not imply arrow logic
+⇍ nLeftarrow not implied by arrow logic
+⇎ nLeftrightarrow not iff arrow logic
+↝ leadsto wavy squiggly arrow
+⇝ rightsquigarrow wavy squiggly arrow
+↜ leadsfrom wavy squiggly arrow back
+⇜ leftsquigarrow wavy squiggly arrow
+↯ zigzag lightning bolt down arrow proof contradiction
+↳ treearrow reply nested then arrow
+↲ returnarrow corner newline arrow
+↰ cornerupleft corner turn arrow
+↱ cornerupright corner turn arrow
+↴ cornerdown corner turn arrow
+➜ heavyarrow bold thick pointing arrow
+➤ arrowhead pointer bold arrow
+❯ heavychevron chevron prompt pointing right angle
+❮ heavychevronleft chevron pointing left angle
+• bullet dot list point
+— emdash em dash long
+– endash en dash range
+… ldots dots ellipsis
+✓ check checkmark tick yes done
+✗ xmark x wrong no ballot cross
+· middot middle dot interpunct
+§ section law
+¶ paragraph pilcrow
+“ ldquo open left double quote curly
+” rdquo close right double quote curly
+‘ lsquo open left single quote curly
+’ rsquo close right single quote apostrophe curly
+„ bdquo low double quote german
+‚ sbquo low single quote german
+« guillemetleft left angle double quote french <<
+» guillemetright right angle double quote french >>
+‹ guilsinglleft left angle single quote french
+› guilsinglright right angle single quote french
+¿ questiondown inverted question mark spanish
+¡ exclamdown inverted exclamation mark spanish
+‽ interrobang question exclamation
+‼ doubleexclamation double exclamation mark
+⁇ doublequestion double question mark
+⁈ questionexclamation question exclamation mark
+⁉ exclamationquestion exclamation question mark
+† dagger adjoint conjugate transpose
+‡ ddagger double dagger
+✔ heavycheck bold checkmark tick
+✘ heavyxmark bold x wrong cross
+☐ checkbox unchecked empty ballot box todo
+☑ checkedbox checked ballot box done
+☒ crossedbox x ballot box cross
+‣ triangularbullet triangle bullet list
+◦ whitebullet hollow bullet list
+№ numero number no
+ª ordfeminine ordinal a spanish
+º ordmasculine ordinal o spanish
+― horizontalbar quotation dash
+‑ nbhyphen non-breaking hyphen dash
+‾ overline overbar top line
+⁂ asterism three stars
+※ referencemark reference mark kome
+¦ brokenbar broken bar
+␣ space visible open box
+¨ diaeresismark spacing diaeresis umlaut mark
+´ acutemark spacing acute accent mark
+¸ cedillamark spacing cedilla mark
+¯ macronmark spacing macron mark
+˘ brevemark spacing breve mark
+ˇ caronmark spacing caron hacek mark
+˙ dotmark spacing dot above mark
+˚ ringmark spacing ring above mark
+˛ ogonekmark spacing ogonek mark
+˝ dblacutemark spacing double acute mark
+℅ careof care of c/o
+™ tm trademark trade mark
+© copyright copy (c)
+® registered reg trademark (r)
+℠ servicemark service mark sm
+℗ phonogram sound recording copyright (p)
+€ euro eur currency money
+£ pound sterling gbp currency money
+¥ yen yuan jpy cny currency money
+¢ cent currency money
+₹ rupee inr currency money india
+₩ won krw currency money korea
+₽ ruble rub currency money russia
+₿ bitcoin btc crypto currency money
+₫ dong vnd currency money vietnam
+₺ lira try currency money turkey
+₴ hryvnia uah currency money ukraine
+₪ shekel ils currency money israel
+₱ peso php currency money philippines
+₦ naira ngn currency money nigeria
+฿ baht thb currency money thailand
+₡ colon crc currency money costa rica
+₲ guarani pyg currency money paraguay
+₵ cedi ghs currency money ghana
+₸ tenge kzt currency money kazakhstan
+₮ tugrik mnt currency money mongolia
+₼ manat azn currency money azerbaijan
+₾ lari gel currency money georgia
+৳ taka bdt currency money bangladesh
+៛ riel khr currency money cambodia
+₭ kip lak currency money laos
+₨ rupeesign rupee rs currency money pakistan nepal sri lanka
+؋ afghani afn currency money afghanistan
+﷼ rial irr currency money iran saudi yemen
+֏ dram amd currency money armenia
+⃀ som kgs currency money kyrgyzstan
+ƒ florin function currency guilder
+¤ currency generic money
+℞ prescription rx pharmacy medicine
+℮ estimated packaging
+½ 1/2 half fraction
+⅓ 1/3 third fraction
+⅔ 2/3 two thirds fraction
+¼ 1/4 quarter fraction
+¾ 3/4 three quarters fraction
+⅕ 1/5 one fifth fraction
+⅖ 2/5 two fifths fraction
+⅗ 3/5 three fifths fraction
+⅘ 4/5 four fifths fraction
+⅙ 1/6 one sixth fraction
+⅚ 5/6 five sixths fraction
+⅐ 1/7 one seventh fraction
+⅛ 1/8 one eighth fraction
+⅜ 3/8 three eighths fraction
+⅝ 5/8 five eighths fraction
+⅞ 7/8 seven eighths fraction
+⅑ 1/9 one ninth fraction
+⅒ 1/10 one tenth fraction
+⁰ ^0 superscript zero power
+¹ ^1 superscript one power
+² ^2 squared superscript two power
+³ ^3 cubed superscript three power
+⁴ ^4 superscript four power
+⁵ ^5 superscript five power
+⁶ ^6 superscript six power
+⁷ ^7 superscript seven power
+⁸ ^8 superscript eight power
+⁹ ^9 superscript nine power
+⁺ ^+ superscript plus
+⁻ ^- superscript minus
+ⁿ ^n superscript power
+ⁱ ^i superscript power
+ᵀ ^T superscript transpose
+ᴬ ^A superscript capital
+ᴮ ^B superscript capital
+ᴰ ^D superscript capital
+ᴱ ^E superscript capital
+ᴳ ^G superscript capital
+ᴴ ^H superscript capital
+ᴵ ^I superscript capital
+ᴶ ^J superscript capital
+ᴷ ^K superscript capital
+ᴸ ^L superscript capital
+ᴹ ^M superscript capital
+ᴺ ^N superscript capital
+ᴼ ^O superscript capital
+ᴾ ^P superscript capital
+ᴿ ^R superscript capital
+ᵁ ^U superscript capital
+ⱽ ^V superscript capital
+ᵂ ^W superscript capital
+ᵃ ^a superscript
+ᵇ ^b superscript
+ᶜ ^c superscript
+ᵈ ^d superscript
+ᵉ ^e superscript
+ᶠ ^f superscript
+ᵍ ^g superscript
+ʰ ^h superscript phonetic ipa aspirated
+ʲ ^j superscript phonetic ipa palatalized
+ᵏ ^k superscript
+ˡ ^l superscript
+ᵐ ^m superscript
+ᵒ ^o superscript
+ᵖ ^p superscript
+ʳ ^r superscript
+ˢ ^s superscript
+ᵗ ^t superscript
+ᵘ ^u superscript
+ᵛ ^v superscript
+ʷ ^w superscript phonetic ipa labialized
+ˣ ^x superscript
+ʸ ^y superscript
+ᶻ ^z superscript
+⁼ ^= superscript
+⁽ ^( superscript
+⁾ ^) superscript
+₀ _0 subscript zero
+₁ _1 subscript one
+₂ _2 subscript two
+₃ _3 subscript three
+₄ _4 subscript four
+₅ _5 subscript five
+₆ _6 subscript six
+₇ _7 subscript seven
+₈ _8 subscript eight
+₉ _9 subscript nine
+₊ _+ subscript plus
+₋ _- subscript minus
+ₙ _n subscript
+ᵢ _i subscript
+ⱼ _j subscript
+ₐ _a subscript
+ₑ _e subscript
+ₕ _h subscript
+ₖ _k subscript
+ₗ _l subscript
+ₘ _m subscript
+ₒ _o subscript
+ₚ _p subscript
+ᵣ _r subscript
+ₛ _s subscript
+ₜ _t subscript
+ᵤ _u subscript
+ᵥ _v subscript
+ₓ _x subscript
+₌ _= subscript
+₍ _( subscript
+₎ _) subscript
+① (1) circled number
+② (2) circled number
+③ (3) circled number
+④ (4) circled number
+⑤ (5) circled number
+⑥ (6) circled number
+⑦ (7) circled number
+⑧ (8) circled number
+⑨ (9) circled number
+⑩ (10) circled number
+⑪ (11) circled number
+⑫ (12) circled number
+⑬ (13) circled number
+⑭ (14) circled number
+⑮ (15) circled number
+⑯ (16) circled number
+⑰ (17) circled number
+⑱ (18) circled number
+⑲ (19) circled number
+⑳ (20) circled number
+⓪ (0) circled number zero
+⓿ ((0)) filled circled number zero
+❶ ((1)) filled circled number
+❷ ((2)) filled circled number
+❸ ((3)) filled circled number
+❹ ((4)) filled circled number
+❺ ((5)) filled circled number
+❻ ((6)) filled circled number
+❼ ((7)) filled circled number
+❽ ((8)) filled circled number
+❾ ((9)) filled circled number
+❿ ((10)) filled circled number
+⓫ ((11)) filled circled number
+⓬ ((12)) filled circled number
+⓭ ((13)) filled circled number
+⓮ ((14)) filled circled number
+⓯ ((15)) filled circled number
+⓰ ((16)) filled circled number
+⓱ ((17)) filled circled number
+⓲ ((18)) filled circled number
+⓳ ((19)) filled circled number
+⓴ ((20)) filled circled number
+Ⓐ (A) circled letter A
+Ⓑ (B) circled letter B
+Ⓒ (C) circled letter C
+Ⓓ (D) circled letter D
+Ⓔ (E) circled letter E
+Ⓕ (F) circled letter F
+Ⓖ (G) circled letter G
+Ⓗ (H) circled letter H
+Ⓘ (I) circled letter I
+Ⓙ (J) circled letter J
+Ⓚ (K) circled letter K
+Ⓛ (L) circled letter L
+Ⓜ (M) circled letter M
+Ⓝ (N) circled letter N
+Ⓞ (O) circled letter O
+Ⓟ (P) circled letter P
+Ⓠ (Q) circled letter Q
+Ⓡ (R) circled letter R
+Ⓢ (S) circled letter S
+Ⓣ (T) circled letter T
+Ⓤ (U) circled letter U
+Ⓥ (V) circled letter V
+Ⓦ (W) circled letter W
+Ⓧ (X) circled letter X
+Ⓨ (Y) circled letter Y
+Ⓩ (Z) circled letter Z
+ⓐ circleda small circled letter a (a)
+ⓑ circledb small circled letter b (b)
+ⓒ circledc small circled letter c (c)
+ⓓ circledd small circled letter d (d)
+ⓔ circlede small circled letter e (e)
+ⓕ circledf small circled letter f (f)
+ⓖ circledg small circled letter g (g)
+ⓗ circledh small circled letter h (h)
+ⓘ circledi small circled letter i (i)
+ⓙ circledj small circled letter j (j)
+ⓚ circledk small circled letter k (k)
+ⓛ circledl small circled letter l (l)
+ⓜ circledm small circled letter m (m)
+ⓝ circledn small circled letter n (n)
+ⓞ circledo small circled letter o (o)
+ⓟ circledp small circled letter p (p)
+ⓠ circledq small circled letter q (q)
+ⓡ circledr small circled letter r (r)
+ⓢ circleds small circled letter s (s)
+ⓣ circledt small circled letter t (t)
+ⓤ circledu small circled letter u (u)
+ⓥ circledv small circled letter v (v)
+ⓦ circledw small circled letter w (w)
+ⓧ circledx small circled letter x (x)
+ⓨ circledy small circled letter y (y)
+ⓩ circledz small circled letter z (z)
+Ⅰ roman1 roman numeral
+Ⅱ roman2 roman numeral
+Ⅲ roman3 roman numeral
+Ⅳ roman4 roman numeral
+Ⅴ roman5 roman numeral
+Ⅵ roman6 roman numeral
+Ⅶ roman7 roman numeral
+Ⅷ roman8 roman numeral
+Ⅸ roman9 roman numeral
+Ⅹ roman10 roman numeral
+Ⅺ roman11 roman numeral
+Ⅻ roman12 roman numeral
+Ⅼ roman50 roman numeral
+Ⅽ roman100 roman numeral
+Ⅾ roman500 roman numeral
+Ⅿ roman1000 roman numeral
+ⅰ smallroman1 small roman numeral
+ⅱ smallroman2 small roman numeral
+ⅲ smallroman3 small roman numeral
+ⅳ smallroman4 small roman numeral
+ⅴ smallroman5 small roman numeral
+ⅵ smallroman6 small roman numeral
+ⅶ smallroman7 small roman numeral
+ⅷ smallroman8 small roman numeral
+ⅸ smallroman9 small roman numeral
+ⅹ smallroman10 small roman numeral
+ⅺ smallroman11 small roman numeral
+ⅻ smallroman12 small roman numeral
+ⅼ smallroman50 small roman numeral
+ⅽ smallroman100 small roman numeral
+ⅾ smallroman500 small roman numeral
+ⅿ smallroman1000 small roman numeral
+á aacute a acute accent latin
+Á Aacute A acute accent latin capital
+é eacute e acute accent latin
+É Eacute E acute accent latin capital
+í iacute i acute accent latin
+Í Iacute I acute accent latin capital
+ó oacute o acute accent latin
+Ó Oacute O acute accent latin capital
+ú uacute u acute accent latin
+Ú Uacute U acute accent latin capital
+ý yacute y acute accent latin
+Ý Yacute Y acute accent latin capital
+ń nacute n acute accent latin
+Ń Nacute N acute accent latin capital
+ć cacute c acute accent latin
+Ć Cacute C acute accent latin capital
+ś sacute s acute accent latin
+Ś Sacute S acute accent latin capital
+ź zacute z acute accent latin
+Ź Zacute Z acute accent latin capital
+ŕ racute r acute accent latin
+Ŕ Racute R acute accent latin capital
+à agrave a grave accent latin
+À Agrave A grave accent latin capital
+è egrave e grave accent latin
+È Egrave E grave accent latin capital
+ì igrave i grave accent latin
+Ì Igrave I grave accent latin capital
+ò ograve o grave accent latin
+Ò Ograve O grave accent latin capital
+ù ugrave u grave accent latin
+Ù Ugrave U grave accent latin capital
+â acirc a circumflex accent latin
+Â Acirc A circumflex accent latin capital
+ê ecirc e circumflex accent latin
+Ê Ecirc E circumflex accent latin capital
+î icirc i circumflex accent latin
+Î Icirc I circumflex accent latin capital
+ô ocirc o circumflex accent latin
+Ô Ocirc O circumflex accent latin capital
+û ucirc u circumflex accent latin
+Û Ucirc U circumflex accent latin capital
+ŵ wcirc w circumflex accent latin
+Ŵ Wcirc W circumflex accent latin capital
+ŷ ycirc y circumflex accent latin
+Ŷ Ycirc Y circumflex accent latin capital
+ä auml a umlaut diaeresis accent latin
+Ä Auml A umlaut diaeresis accent latin capital
+ë euml e umlaut diaeresis accent latin
+Ë Euml E umlaut diaeresis accent latin capital
+ï iuml i umlaut diaeresis accent latin
+Ï Iuml I umlaut diaeresis accent latin capital
+ö ouml o umlaut diaeresis accent latin
+Ö Ouml O umlaut diaeresis accent latin capital
+ü uuml u umlaut diaeresis accent latin
+Ü Uuml U umlaut diaeresis accent latin capital
+ÿ yuml y umlaut diaeresis accent latin
+Ÿ Yuml Y umlaut diaeresis accent latin capital
+ã atilde a tilde accent latin
+Ã Atilde A tilde accent latin capital
+õ otilde o tilde accent latin
+Õ Otilde O tilde accent latin capital
+ñ ntilde n tilde accent latin
+Ñ Ntilde N tilde accent latin capital
+ā amacron a macron accent latin
+Ā Amacron A macron accent latin capital
+ē emacron e macron accent latin
+Ē Emacron E macron accent latin capital
+ī imacron i macron accent latin
+Ī Imacron I macron accent latin capital
+ō omacron o macron accent latin
+Ō Omacron O macron accent latin capital
+ū umacron u macron accent latin
+Ū Umacron U macron accent latin capital
+č ccaron c caron accent latin
+Č Ccaron C caron accent latin capital
+š scaron s caron accent latin
+Š Scaron S caron accent latin capital
+ž zcaron z caron accent latin
+Ž Zcaron Z caron accent latin capital
+ě ecaron e caron accent latin
+Ě Ecaron E caron accent latin capital
+ř rcaron r caron accent latin
+Ř Rcaron R caron accent latin capital
+ň ncaron n caron accent latin
+Ň Ncaron N caron accent latin capital
+ď dcaron d caron accent latin
+Ď Dcaron D caron accent latin capital
+ť tcaron t caron accent latin
+Ť Tcaron T caron accent latin capital
+ç ccedil c cedilla accent latin phonetic ipa voiceless palatal fricative
+Ç Ccedil C cedilla accent latin capital
+ş scedil s cedilla accent latin
+Ş Scedil S cedilla accent latin capital
+ą aogon a ogonek accent latin
+Ą Aogon A ogonek accent latin capital
+ę eogon e ogonek accent latin
+Ę Eogon E ogonek accent latin capital
+į iogon i ogonek accent latin
+Į Iogon I ogonek accent latin capital
+ų uogon u ogonek accent latin
+Ų Uogon U ogonek accent latin capital
+ă abreve a breve accent latin
+Ă Abreve A breve accent latin capital
+ğ gbreve g breve accent latin
+Ğ Gbreve G breve accent latin capital
+ż zdot z dot accent latin
+Ż Zdot Z dot accent latin capital
+ė edot e dot accent latin
+Ė Edot E dot accent latin capital
+ġ gdot g dot accent latin
+Ġ Gdot G dot accent latin capital
+ő odblac o double acute accent latin
+Ő Odblac O double acute accent latin capital
+ű udblac u double acute accent latin
+Ű Udblac U double acute accent latin capital
+ů uring u ring accent latin
+Ů Uring U ring accent latin capital
+ĉ ccirc c circumflex accent latin
+Ĉ Ccirc C circumflex accent latin capital
+ĝ gcirc g circumflex accent latin
+Ĝ Gcirc G circumflex accent latin capital
+ĥ hcirc h circumflex accent latin
+Ĥ Hcirc H circumflex accent latin capital
+ĵ jcirc j circumflex accent latin
+Ĵ Jcirc J circumflex accent latin capital
+ŝ scirc s circumflex accent latin
+Ŝ Scirc S circumflex accent latin capital
+ċ cdotted c dot accent latin
+Ċ Cdotted C dot accent latin capital
+ģ gcedil g cedilla accent latin
+Ģ Gcedil G cedilla accent latin capital
+ķ kcedil k cedilla accent latin
+Ķ Kcedil K cedilla accent latin capital
+ļ lcedil l cedilla accent latin
+Ļ Lcedil L cedilla accent latin capital
+ņ ncedil n cedilla accent latin
+Ņ Ncedil N cedilla accent latin capital
+ŗ rcedil r cedilla accent latin
+Ŗ Rcedil R cedilla accent latin capital
+ĺ lacute l acute accent latin
+Ĺ Lacute L acute accent latin capital
+ẃ wacute w acute accent latin
+Ẃ Wacute W acute accent latin capital
+ľ lcaron l caron accent latin
+Ľ Lcaron L caron accent latin capital
+ŭ ubreve u breve accent latin
+Ŭ Ubreve U breve accent latin capital
+ẁ wgrave w grave accent latin
+Ẁ Wgrave W grave accent latin capital
+ỳ ygrave y grave accent latin
+Ỳ Ygrave Y grave accent latin capital
+ẅ wuml w umlaut diaeresis accent latin
+Ẅ Wuml W umlaut diaeresis accent latin capital
+ș scomma s comma below accent latin
+Ș Scomma S comma below accent latin capital
+ț tcomma t comma below accent latin
+Ț Tcomma T comma below accent latin capital
+İ Idot I dot accent latin turkish capital
+ħ hstroke h stroke latin maltese phonetic ipa voiceless pharyngeal fricative
+Ħ Hstroke H stroke latin maltese capital
+ŧ tstroke t stroke latin sami
+Ŧ Tstroke T stroke latin sami capital
+Ŋ Eng N latin sami capital
+æ ae ligature ash latin phonetic ipa near-open front vowel trap
+Æ AE ligature ash latin capital
+œ oe ligature latin french phonetic ipa open-mid front rounded vowel
+Œ OE ligature latin french capital
+ø oslashed o slash latin nordic phonetic ipa close-mid front rounded vowel
+Ø Oslashed O slash latin nordic capital
+ß ss eszett sharp s german
+ẞ SS eszett sharp s german capital
+ð eth latin icelandic phonetic ipa voiced dental fricative
+Ð Eth latin icelandic capital
+þ thorn latin icelandic
+Þ Thorn latin icelandic capital
+đ dstroke d stroke latin
+Đ Dstroke D stroke latin capital
+ł lstroke l slash latin polish
+Ł Lstroke L slash latin polish capital
+å aring a ring latin nordic
+ə schwa mid central vowel uh phonetic ipa
+ʃ esh voiceless postalveolar fricative sh phonetic ipa
+ʒ ezh voiced postalveolar fricative zh phonetic ipa
+ŋ eng voiced velar nasal ng phonetic ipa
+ʔ glottalstop voiceless glottal plosive stop phonetic ipa
+ʈ tretroflex voiceless retroflex plosive t phonetic ipa
+ɖ dretroflex voiced retroflex plosive d phonetic ipa
+ɟ jbar voiced palatal plosive phonetic ipa
+ɡ scriptg voiced velar plosive g phonetic ipa
+ɢ smallcapg voiced uvular plosive phonetic ipa
+ɱ mhook voiced labiodental nasal phonetic ipa
+ɳ nretroflex voiced retroflex nasal phonetic ipa
+ɲ nhook voiced palatal nasal phonetic ipa
+ɴ smallcapn voiced uvular nasal phonetic ipa
+ʙ smallcapb voiced bilabial trill phonetic ipa
+ʀ smallcapr voiced uvular trill phonetic ipa
+ⱱ vflap voiced labiodental flap phonetic ipa
+ɾ flap voiced alveolar tap r phonetic ipa
+ɽ rretroflex voiced retroflex flap phonetic ipa
+ɸ ipaphi voiceless bilabial fricative phonetic ipa
+ʂ sretroflex voiceless retroflex fricative phonetic ipa
+ʐ zretroflex voiced retroflex fricative phonetic ipa
+ʝ curlytailj voiced palatal fricative phonetic ipa
+ɣ ipagamma voiced velar fricative phonetic ipa
+ʁ invertedr voiced uvular fricative french r phonetic ipa
+ʕ reversedglottalstop voiced pharyngeal fricative phonetic ipa
+ɦ hhook voiced glottal fricative phonetic ipa
+ɬ lbelt voiceless alveolar lateral fricative phonetic ipa
+ɮ lezh voiced alveolar lateral fricative phonetic ipa
+ʋ vhook voiced labiodental approximant phonetic ipa
+ɹ turnedr voiced alveolar approximant english r phonetic ipa
+ɻ turnedrhook voiced retroflex approximant phonetic ipa
+ɰ turnedmleg voiced velar approximant phonetic ipa
+ɭ lretroflex voiced retroflex lateral approximant phonetic ipa
+ʎ turnedy voiced palatal lateral approximant phonetic ipa
+ʟ smallcapl voiced velar lateral approximant phonetic ipa
+ɫ darkl velarized alveolar lateral l phonetic ipa
+ʍ turnedw voiceless labial velar fricative wh phonetic ipa
+ɥ turnedh voiced labial palatal approximant phonetic ipa
+ʜ smallcaph voiceless epiglottal fricative phonetic ipa
+ʢ barredreversedglottalstop voiced epiglottal fricative phonetic ipa
+ʡ barredglottalstop epiglottal plosive phonetic ipa
+ɕ curlytailc voiceless alveolo-palatal fricative phonetic ipa
+ʑ curlytailz voiced alveolo-palatal fricative phonetic ipa
+ɺ turnedlonglegr voiced alveolar lateral flap phonetic ipa
+ɧ henghook swedish sj fricative phonetic ipa
+ʘ bullseyeclick bilabial click phonetic ipa
+ǀ dentalclick dental click phonetic ipa
+ǃ alveolarclick postalveolar click phonetic ipa
+ǂ palatalclick palatoalveolar click phonetic ipa
+ǁ lateralclick alveolar lateral click phonetic ipa
+ɓ bhook voiced bilabial implosive phonetic ipa
+ɗ dhook voiced dental alveolar implosive phonetic ipa
+ʄ jhook voiced palatal implosive phonetic ipa
+ɠ ghook voiced velar implosive phonetic ipa
+ʛ smallcapghook voiced uvular implosive phonetic ipa
+ʼ ejective ejective mark apostrophe phonetic ipa
+ɨ ibar close central unrounded vowel phonetic ipa
+ʉ ubar close central rounded vowel phonetic ipa
+ɯ turnedm close back unrounded vowel phonetic ipa
+ɪ smallcapi near-close front unrounded vowel kit phonetic ipa
+ʏ smallcapy near-close front rounded vowel phonetic ipa
+ʊ upsilonipa near-close back rounded vowel foot phonetic ipa
+ɘ reversede close-mid central unrounded vowel phonetic ipa
+ɵ obar close-mid central rounded vowel phonetic ipa
+ɤ ramshorns close-mid back unrounded vowel phonetic ipa
+ɛ opene open-mid front unrounded vowel dress phonetic ipa
+ɜ openereversed open-mid central unrounded vowel nurse phonetic ipa
+ɞ closedopenereversed open-mid central rounded vowel phonetic ipa
+ʌ turnedv open-mid back unrounded vowel strut phonetic ipa
+ɔ openo open-mid back rounded vowel thought phonetic ipa
+ɐ turneda near-open central vowel phonetic ipa
+ɶ smallcapoe open front rounded vowel phonetic ipa
+ɑ openback open back unrounded vowel father phonetic ipa
+ɒ turnedalpha open back rounded vowel lot phonetic ipa
+ɚ schwahook r-colored schwa vowel phonetic ipa
+ɝ openehook r-colored open-mid vowel phonetic ipa
+˞ rhotichook rhoticity mark phonetic ipa
+ː lengthmark long length phonetic ipa
+ˑ halflength half long length phonetic ipa
+ˈ stressmark primary stress phonetic ipa
+ˌ secondarystress secondary stress phonetic ipa
+‿ linking linking tie absence of break phonetic ipa
+ˠ velarized velarized mark superscript phonetic ipa
+ˤ pharyngealized pharyngealized mark superscript phonetic ipa
+˥ tone5 extra high tone letter phonetic ipa
+˦ tone4 high tone letter phonetic ipa
+˧ tone3 mid tone letter phonetic ipa
+˨ tone2 low tone letter phonetic ipa
+˩ tone1 extra low tone letter phonetic ipa
+ꜛ upstep upstep tone phonetic ipa
+ꜜ downstep downstep tone phonetic ipa
+★ star bigstar filled black rating favorite
+☆ whitestar hollow star outline rating
+✦ blackdiamondstar four pointed star sparkle
+✧ whitediamondstar four pointed star sparkle outline
+✱ heavyasterisk bold asterisk
+✳ eightspokedasterisk asterisk
+❖ fourdiamonds diamond ornament
+● blackcircle filled circle dot shape
+○ circle white outline shape
+■ blacksquare filled square shape
+□ square box geometry
+▲ blacktriangle filled triangle shape
+△ triangle geometry
+▼ blacktriangledown filled triangle dropdown shape
+▽ triangledown triangle outline shape
+▶ blacktriangleright filled triangle play shape
+▷ triangleright triangle outline play shape
+◀ blacktriangleleft filled triangle reverse shape
+◁ triangleleft triangle outline shape
+◆ blackdiamond filled diamond shape
+◇ diamond geometry
+◯ largecircle large circle shape
+◐ lefthalfcircle circle half black shape
+◑ righthalfcircle circle half black shape
+◒ bottomhalfcircle circle half black shape
+◓ tophalfcircle circle half black shape
+◔ quartercircle circle quarter black shape
+◕ threequartercircle circle three quarters black shape
+◌ dottedcircle dotted circle placeholder shape
+▪ smallblacksquare small filled square bullet
+▫ smallwhitesquare small square outline
+▴ smalltriangleup small filled triangle
+▾ smalltriangledown small filled triangle dropdown caret
+◂ smalltriangleleft small filled triangle
+▸ smalltriangleright small filled triangle disclosure caret
+▵ smallwhitetriangleup small triangle outline
+▿ smallwhitetriangledown small triangle outline
+◃ smallwhitetriangleleft small triangle outline
+▹ smallwhitetriangleright small triangle outline
+◊ lozenge diamond shape
+⬡ hexagon outline shape
+⬢ blackhexagon filled hexagon shape
+⬠ pentagon outline shape
+⬟ blackpentagon filled pentagon shape
+◉ fisheye circle dot radio selected
+◎ bullseye circle target
+█ fullblock full block bar
+▓ darkshade dark shade block
+▒ mediumshade medium shade block
+░ lightshade light shade block
+▀ upperhalfblock upper half block
+▄ lowerhalfblock lower half block
+▌ lefthalfblock block half
+▐ righthalfblock block half
+▁ bar1 one eighth block progress bar
+▂ bar2 two eighths block progress bar
+▃ bar3 three eighths block progress bar
+▅ bar5 five eighths block progress bar
+▆ bar6 six eighths block progress bar
+▇ bar7 seven eighths block progress bar
+▏ vbar1 one eighth vertical block progress bar
+▎ vbar2 two eighths vertical block progress bar
+▍ vbar3 three eighths vertical block progress bar
+▋ vbar5 five eighths vertical block progress bar
+▊ vbar6 six eighths vertical block progress bar
+▉ vbar7 seven eighths vertical block progress bar
+─ boxh horizontal line box drawing
+│ boxv vertical line box drawing tree
+┌ boxdr corner line box drawing
+┐ boxdl corner line box drawing
+└ boxur corner line box drawing tree
+┘ boxul corner line box drawing
+├ boxvr tee line box drawing tree branch
+┤ boxvl tee line box drawing
+┬ boxhd tee line box drawing
+┴ boxhu tee line box drawing
+┼ boxvh line box drawing junction
+═ boxH double horizontal line box drawing
+║ boxV double vertical line box drawing
+╔ boxDR double corner line box drawing
+╗ boxDL double corner line box drawing
+╚ boxUR double corner line box drawing
+╝ boxUL double corner line box drawing
+╠ boxVR double tee line box drawing
+╣ boxVL double tee line box drawing
+╦ boxHD double tee line box drawing
+╩ boxHU double tee line box drawing
+╬ boxVH double line box drawing junction
+╭ roundboxdr rounded corner line box drawing
+╮ roundboxdl rounded corner line box drawing
+╰ roundboxur rounded corner line box drawing
+╯ roundboxul rounded corner line box drawing
+━ heavyh heavy horizontal line box drawing bold
+┃ heavyv heavy vertical line box drawing bold
+┏ heavydr heavy corner line box drawing bold
+┓ heavydl heavy corner line box drawing bold
+┗ heavyur heavy corner line box drawing bold
+┛ heavyul heavy corner line box drawing bold
+┣ heavyvr heavy tee line box drawing bold
+┫ heavyvl heavy tee line box drawing bold
+┳ heavyhd heavy tee line box drawing bold
+┻ heavyhu heavy tee line box drawing bold
+╋ heavyvh heavy line box drawing junction bold
+╌ dash2h dashed horizontal line box drawing
+╎ dash2v dashed vertical line box drawing
+┄ dash3h dashed horizontal line box drawing
+┆ dash3v dashed vertical line box drawing
+┈ dash4h dashed dotted horizontal line box drawing
+┊ dash4v dashed dotted vertical line box drawing
+╍ heavydash2h heavy dashed horizontal line box drawing
+╏ heavydash2v heavy dashed vertical line box drawing
+┅ heavydash3h heavy dashed horizontal line box drawing
+┇ heavydash3v heavy dashed vertical line box drawing
+┉ heavydash4h heavy dashed dotted horizontal line box drawing
+┋ heavydash4v heavy dashed dotted vertical line box drawing
+╱ diagup diagonal line box drawing
+╲ diagdown diagonal line box drawing
+╳ diagcross diagonal cross line box drawing
+⌘ command cmd super mac key
+⌥ option alt mac key
+⇧ shift key
+⌃ control ctrl mac key
+⌫ backspace delete key
+⌦ forwarddelete delete key
+⏎ return enter key
+↵ enter return newline key carriage
+⇥ tab key
+⇤ backtab tab key
+⎋ escape esc key
+⇪ capslock caps lock key
+⇞ pageup page key
+⇟ pagedown page key
+⇱ home key start
+⇲ end key
+⏏ eject media key
+⌨ keyboard key input
+⏻ power on off button
+♥ heart hearts love suit card
+♡ whiteheart heart outline suit card love
+♩ quarternote quarter note music
+♪ eighthnote music note
+♫ beamednotes notes music
+♬ sixteenthnotes notes music
+♭ flat accidental note music
+♮ naturalsign music note natural
+♯ sharp accidental note music
+𝄞 trebleclef treble g clef music
+𝄢 bassclef bass f clef music
+𝄡 altoclef alto c clef music
+𝄪 doublesharp double sharp music
+𝄫 doubleflat double flat music
+♠ spade spades suit card
+♦ diamonds filled suit card diamond
+♣ club clubs suit card
+♢ whitediamonds outline suit card diamond
+♤ whitespade spade outline suit card
+♧ whiteclub club outline suit card
+♔ whiteking king chess
+♕ whitequeen queen chess
+♖ whiterook rook chess
+♗ whitebishop bishop chess
+♘ whiteknight knight chess
+♙ whitepawn pawn chess
+♚ blackking king chess
+♛ blackqueen queen chess
+♜ blackrook rook chess
+♝ blackbishop bishop chess
+♞ blackknight knight chess
+♟ blackpawn pawn chess
+⚀ die1 dice die
+⚁ die2 dice die
+⚂ die3 dice die
+⚃ die4 dice die
+⚄ die5 dice die
+⚅ die6 dice die
+❄ snowflake snow winter weather
+☀ sun weather day
+☁ cloud weather
+☂ umbrella rain weather
+☉ sunsymbol solar astronomy sun
+☽ firstquartermoon moon astronomy
+☾ lastquartermoon moon astronomy
+☿ mercury planet astronomy
+♁ earth planet astronomy
+♃ jupiter planet astronomy
+♄ saturn planet astronomy
+♅ uranus planet astronomy
+♆ neptune planet astronomy
+♇ pluto planet astronomy
+♀ female venus woman gender
+♂ male mars man gender
+⚥ malefemale intersex gender
+⚧ transgender trans gender
+☎ telephone phone call
+✉ envelope mail email letter
+✂ scissors cut
+✎ pencil edit write
+✈ airplane plane flight travel
+⚑ flag blackflag filled
+⚐ whiteflag flag outline
+⚙ gear settings cog
+⚛ atom physics science
+⚠ warning caution alert
+⚡ voltage lightning electricity
+☠ skull death poison
+☢ radioactive nuclear hazard
+☣ biohazard hazard
+☮ peace
+☯ yinyang yin yang
+♻ recycle recycling
+⚖ scales balance justice law
+⚓ anchor ship

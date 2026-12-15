@@ -70,17 +70,20 @@ Scope {
         }
     }
 
-    function toggleClipboard() {
-        if (LauncherSearch.query.startsWith(Config.options.search.prefix.clipboard) || !GlobalStates.searchOpen) {
+    function togglePrefix(prefix) {
+        if (LauncherSearch.query.startsWith(prefix) || !GlobalStates.searchOpen) {
             GlobalStates.searchOpen = !GlobalStates.searchOpen;
         }
-        LauncherSearch.ensurePrefix(Config.options.search.prefix.clipboard);
+        LauncherSearch.ensurePrefix(prefix);
+    }
+    function toggleClipboard() {
+        root.togglePrefix(Config.options.search.prefix.clipboard);
     }
     function toggleEmojis() {
-        if (LauncherSearch.query.startsWith(Config.options.search.prefix.emojis) || !GlobalStates.searchOpen) {
-            GlobalStates.searchOpen = !GlobalStates.searchOpen;
-        }
-        LauncherSearch.ensurePrefix(Config.options.search.prefix.emojis);
+        root.togglePrefix(Config.options.search.prefix.emojis);
+    }
+    function toggleSymbols() {
+        root.togglePrefix(Config.options.search.prefix.symbols);
     }
 
     IpcHandler {
@@ -148,6 +151,15 @@ Scope {
 
         onPressed: {
             root.toggleEmojis();
+        }
+    }
+
+    GlobalShortcut {
+        name: "overviewSymbolsToggle"
+        description: "Toggle symbol query on overview widget"
+
+        onPressed: {
+            root.toggleSymbols();
         }
     }
 }

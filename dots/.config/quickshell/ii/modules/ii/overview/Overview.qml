@@ -103,24 +103,26 @@ Scope {
         }
     }
 
-    function toggleClipboard() {
+    function togglePrefix(prefix) {
         if (GlobalStates.overviewOpen && overviewScope.dontAutoCancelSearch) {
             GlobalStates.overviewOpen = false;
             return;
         }
         overviewScope.dontAutoCancelSearch = true;
-        panelWindow.setSearchingText(Config.options.search.prefix.clipboard);
+        panelWindow.setSearchingText(prefix);
         GlobalStates.overviewOpen = true;
     }
 
+    function toggleClipboard() {
+        overviewScope.togglePrefix(Config.options.search.prefix.clipboard);
+    }
+
     function toggleEmojis() {
-        if (GlobalStates.overviewOpen && overviewScope.dontAutoCancelSearch) {
-            GlobalStates.overviewOpen = false;
-            return;
-        }
-        overviewScope.dontAutoCancelSearch = true;
-        panelWindow.setSearchingText(Config.options.search.prefix.emojis);
-        GlobalStates.overviewOpen = true;
+        overviewScope.togglePrefix(Config.options.search.prefix.emojis);
+    }
+
+    function toggleSymbols() {
+        overviewScope.togglePrefix(Config.options.search.prefix.symbols);
     }
 
     IpcHandler {
@@ -209,6 +211,15 @@ Scope {
 
         onPressed: {
             overviewScope.toggleEmojis();
+        }
+    }
+
+    GlobalShortcut {
+        name: "overviewSymbolsToggle"
+        description: "Toggle symbol query on overview widget"
+
+        onPressed: {
+            overviewScope.toggleSymbols();
         }
     }
 }

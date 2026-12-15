@@ -52,6 +52,10 @@ Scope {
             prefix: Config.options.search.prefix.math
         },
         {
+            name: Translation.tr("Symbols"),
+            prefix: Config.options.search.prefix.symbols
+        },
+        {
             name: Translation.tr("Commands"),
             prefix: Config.options.search.prefix.shellCommand
         },
