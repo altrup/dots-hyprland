@@ -171,6 +171,15 @@ ContentPage {
                 }
                 MaterialTextArea {
                     Layout.fillWidth: true
+                    placeholderText: Translation.tr("Symbols")
+                    text: Config.options.search.prefix.symbols
+                    wrapMode: TextEdit.Wrap
+                    onTextChanged: {
+                        Config.options.search.prefix.symbols = text;
+                    }
+                }
+                MaterialTextArea {
+                    Layout.fillWidth: true
                     placeholderText: Translation.tr("Shell command")
                     text: Config.options.search.prefix.shellCommand
                     wrapMode: TextEdit.Wrap

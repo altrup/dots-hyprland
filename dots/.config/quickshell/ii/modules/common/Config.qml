@@ -521,6 +521,7 @@ Singleton {
                     property string clipboard: ";"
                     property string emojis: ":"
                     property string math: "="
+                    property string symbols: "\\"
                     property string shellCommand: "$"
                     property string webSearch: "?"
                 }
