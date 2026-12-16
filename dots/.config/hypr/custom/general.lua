@@ -5,6 +5,11 @@ hl.config({
     debug = {
         disable_scale_checks = true,
     },
+    input = {
+        touchpad = {
+            disable_while_typing = false,
+        }
+    },
     general = {
         -- Gaps and border
         gaps_in = 2.5,
