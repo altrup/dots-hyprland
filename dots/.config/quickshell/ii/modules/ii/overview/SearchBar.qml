@@ -52,6 +52,8 @@ RowLayout {
 
     Keys.onDownPressed: {
         root.forceFocus();
+        if (root.searchingText === "" && !root.modesOpen)
+            root.toggleModes();
         root.activeList?.incrementCurrentIndex();
     }
     Keys.onUpPressed: {
