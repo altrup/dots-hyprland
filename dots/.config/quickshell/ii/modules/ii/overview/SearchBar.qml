@@ -14,6 +14,8 @@ RowLayout {
     property bool animateWidth: false
     property alias searchInput: searchInput
     property string searchingText
+    // The keys act on this list while the field keeps the focus
+    property ListView activeList
 
     function forceFocus() {
         searchInput.forceActiveFocus();
@@ -46,6 +48,18 @@ RowLayout {
     }
 
     onSearchingTextChanged: root.modesOpen = false
+
+    Keys.onDownPressed: {
+        root.forceFocus();
+        root.activeList?.incrementCurrentIndex();
+    }
+    Keys.onUpPressed: {
+        root.forceFocus();
+        if (root.modesOpen && root.activeList?.currentIndex === 0)
+            root.activeList.currentIndex = -1;
+        else
+            root.activeList?.decrementCurrentIndex();
+    }
 
     ToolbarButton {
         id: modeButton
@@ -110,25 +124,23 @@ RowLayout {
         onTextChanged: LauncherSearch.query = text
 
         onAccepted: {
-            if (root.modesOpen) {
+            if (root.activeList?.currentItem)
+                root.activeList.currentItem.clicked();
+            else
                 root.modesOpen = false;
-                return;
-            }
-            if (appResults.count > 0) {
-                // Get the first visible delegate and trigger its click
-                let firstItem = appResults.itemAtIndex(0);
-                if (firstItem && firstItem.clicked) {
-                    firstItem.clicked();
-                }
-            }
         }
 
         Keys.onPressed: event => {
-            if (event.key === Qt.Key_Tab) {
-                if (LauncherSearch.results.length === 0) return;
-                const tabbedText = LauncherSearch.results[0].name;
-                LauncherSearch.query = tabbedText;
-                searchInput.text = tabbedText;
+            const item = root.activeList?.currentItem;
+            if (!item) return;
+            if (event.key === Qt.Key_Tab && !root.modesOpen) {
+                searchInput.text = item.itemName;
+                event.accepted = true;
+            } else if (event.key === Qt.Key_Delete && event.modifiers === Qt.ShiftModifier && searchInput.selectedText === "") {
+                // With selected text, Shift+Delete is the cut shortcut of the field
+                const deleteAction = item.entry.actions.find(action => action.name == Translation.tr("Delete"));
+                if (!deleteAction) return;
+                deleteAction.execute();
                 event.accepted = true;
             }
         }

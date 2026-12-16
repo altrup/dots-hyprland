@@ -149,7 +149,7 @@ Item { // Wrapper
                 Layout.rightMargin: 4
                 Layout.topMargin: verticalPadding
                 Layout.bottomMargin: verticalPadding
-                KeyNavigation.down: root.modesOpen ? modeList : appResults
+                activeList: root.modesOpen ? modeList.item : appResults
                 Synchronizer on searchingText {
                     property alias source: root.searchingText
                 }
@@ -168,10 +168,8 @@ Item { // Wrapper
                 active: root.modesOpen
                 visible: active
                 Layout.fillWidth: true
-                KeyNavigation.up: searchBar.searchInput
 
                 sourceComponent: ListView {
-                    focus: true
                     implicitHeight: Math.min(600, contentHeight + topMargin + bottomMargin)
                     clip: true
                     topMargin: 10
@@ -179,8 +177,6 @@ Item { // Wrapper
                     spacing: 2
                     highlightMoveDuration: 100
                     currentIndex: -1
-
-                    onActiveFocusChanged: currentIndex = activeFocus ? 0 : -1
 
                     model: searchBar.modes
                     delegate: SearchItem {
@@ -214,13 +210,7 @@ Item { // Wrapper
                 topMargin: 10
                 bottomMargin: 10
                 spacing: 2
-                KeyNavigation.up: searchBar
                 highlightMoveDuration: 100
-
-                onFocusChanged: {
-                    if (focus)
-                        appResults.currentIndex = 1;
-                }
 
                 Connections {
                     target: root
@@ -253,25 +243,12 @@ Item { // Wrapper
                 }
 
                 delegate: SearchItem {
-                    id: searchItem
                     // The selectable item for each search result
                     required property var modelData
                     anchors.left: parent?.left
                     anchors.right: parent?.right
                     entry: modelData
                     query: StringUtils.cleanOnePrefix(root.searchingText, [Config.options.search.prefix.action, Config.options.search.prefix.app, Config.options.search.prefix.clipboard, Config.options.search.prefix.emojis, Config.options.search.prefix.math, Config.options.search.prefix.shellCommand, Config.options.search.prefix.webSearch])
-
-                    Keys.onPressed: event => {
-                        if (event.key === Qt.Key_Tab) {
-                            if (LauncherSearch.results.length === 0)
-                                return;
-                            const tabbedText = searchItem.modelData.name;
-                            LauncherSearch.query = tabbedText;
-                            searchBar.searchInput.text = tabbedText;
-                            event.accepted = true;
-                            root.focusSearchInput();
-                        }
-                    }
                 }
             }
         }
