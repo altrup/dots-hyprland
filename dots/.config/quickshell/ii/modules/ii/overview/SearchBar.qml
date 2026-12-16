@@ -11,7 +11,6 @@ import qs.modules.common.functions
 RowLayout {
     id: root
     spacing: 6
-    property bool animateWidth: false
     property alias searchInput: searchInput
     property string searchingText
     // The keys act on this list while the field keeps the focus
@@ -116,7 +115,8 @@ RowLayout {
 
         Behavior on implicitWidth {
             id: searchWidthBehavior
-            enabled: root.animateWidth
+            // A query set before the overview opens must not widen the bar on its way in
+            enabled: !SwipeGesture.following && SwipePanels.overview.shown > 0
             NumberAnimation {
                 duration: 300
                 easing.type: Appearance.animation.elementMove.type

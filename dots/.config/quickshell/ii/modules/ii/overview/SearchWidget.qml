@@ -38,15 +38,10 @@ Item { // Wrapper
         searchBar.forceFocus();
     }
 
-    function disableExpandAnimation() {
-        searchBar.animateWidth = false;
-    }
-
     function cancelSearch() {
         searchBar.modesOpen = false;
         searchBar.searchInput.selectAll();
         LauncherSearch.query = "";
-        searchBar.animateWidth = true;
     }
 
     function setSearchingText(text) {
