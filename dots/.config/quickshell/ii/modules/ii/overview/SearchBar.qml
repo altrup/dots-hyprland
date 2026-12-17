@@ -57,8 +57,8 @@ RowLayout {
     }
     Keys.onUpPressed: {
         root.forceFocus();
-        if (root.modesOpen && root.activeList?.currentIndex === 0)
-            root.activeList.currentIndex = -1;
+        if (root.modesOpen && root.activeList?.currentIndex <= 0)
+            root.modesOpen = false;
         else
             root.activeList?.decrementCurrentIndex();
     }
